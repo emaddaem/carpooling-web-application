@@ -3,9 +3,15 @@ import bodyParser from 'body-parser'
 import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
-import mongoose from 'mongoose'
 import dotenv from 'dotenv'
 
+/* Import Routes */
+import PassengerRoutes from './routes/Passenger.js'
+import VehicleRoutes from './routes/Vehicle.js'
+import TripRoutes from './routes/Trip.js'
+import DriverRoutes from './routes/Driver.js'
+import BookingRoutes from './routes/Booking.js'
+// import MailRoutes from './routes/Mail.js'
 
 /* Envirenement variables */
 dotenv.config()
@@ -20,15 +26,15 @@ app.use(helmet())
 app.use(helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }))
 
 /* Routes */
-app.get('/', (req, res) => {
-    res.send("Hello")
-})
+app.use('/passenger', PassengerRoutes)
+app.use('/vehicle', VehicleRoutes)
+app.use('/trip', TripRoutes)
+app.use('/driver', DriverRoutes)
+app.use('/booking', BookingRoutes)
+// app.use('/sendMail', MailRoutes)
 
 /* Mongoose setup */
 const Port = process.env.PORT || 9000
-mongoose
-    .connect(process.env.MONGO_URL)
-    .then(() => {
-        app.listen(Port, () => console.log(`Server running on port ${Port}`))
-    })
-    .catch((error) => console.log(error + ' did not connected !!'))
+app.listen(Port, () => {
+    console.log(`Server started on port ${Port} => http://localhost:${Port}/`)
+});
