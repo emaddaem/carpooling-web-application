@@ -1,0 +1,92 @@
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f0f0f1; /* Light gray background */
+  padding: 40px;
+}
+
+.sigmmnup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border-radius: 5px;
+  background-color: #f0f0f1; /* Light gray background */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  margin: 0 auto; /* Center the form horizontally */
+  max-width: 400px; /* Set a maximum width */
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  width: 450px;
+  padding: 25px;
+  border-radius: 10px; /* Rounded corners */
+  background-color: #fff; /* White background */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.signup-form h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ff5349; /* Orange heading */
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #4f80e2; /* Blue label text */
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.form-group select {
+  /* Additional styling for select element */
+  cursor: pointer;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.signup-form button {
+  background-color: #ff5349; /* Blue-green button */
+  color: #fff; /* White text */
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.signup-form button:hover {
+  background-color: #e6392d; /* Darker orange on hover */
+}
+
+.signup-error {
+  /*color: #ff5349; /* Orange color for error message (matches button) */
+  /* font-weight: bold; */
+  margin: 20px 0; /* Add some margin above and below the error message */
+  /*text-align: center; /* Center align the error message */
+}

@@ -1,0 +1,95 @@
+/* Style global pour la page d'accueil */
+.home {
+  padding: 2em 4em; /* Marge interne autour du contenu de la page d'accueil */
+  background-color: #F0F0F1; /* Couleur de fond par défaut */ /*prev: #d0c6ff*/
+}
+
+/* Style pour la section bannière (Hero) */
+.hero {
+  text-align: center; /* Centre le contenu de la bannière */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.hero-title {
+  font-size: 3em; /* Taille de police du titre principal */
+  font-weight: bold; /* Poids du titre principal */
+  margin-bottom: 1em; /* Marge inférieure après le titre */
+}
+
+.hero-subtitle {
+  font-size: 1.5em; /* Taille de police du sous-titre */
+  line-height: 1.5; /* Espacement entre les lignes du sous-titre */
+  margin-bottom: 2em; /* Marge inférieure après le sous-titre */
+}
+
+.hero-button {
+  background-color: #007bff; /* Couleur d'arrière-plan du bouton */
+  color: #000000; /* Couleur du texte du bouton */ /* prev: #fff*/
+  padding: 1em 2em; /* Rembourrage interne du bouton */
+  border: none; /* Supprime la bordure par défaut du bouton */
+  font-size: 1em; /* Taille de police du texte du bouton */
+  cursor: pointer; /* Affiche un curseur de pointeur lors du survol */
+  transition: background-color 0.3s ease; /* Effet de transition sur la couleur d'arrière-plan du bouton au survol */
+}
+
+.hero-button:hover {
+  background-color: #0056b3; /* Couleur d'arrière-plan du bouton au survol */
+}
+
+/* Style pour la section "À propos" */
+.about {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.about-text {
+  font-size: 1.1em; /* Taille de police du texte de la section "À propos" */
+  line-height: 1.6; /* Espacement entre les lignes du texte de la section "À propos" */
+}
+
+/* Style pour la section "Fonctionnalités" */
+.features {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.features-list {
+  list-style: none; /* Supprime les puces des éléments de la liste */
+  padding: 0; /* Marge interne par défaut de la liste */
+}
+
+.feature-item {
+  margin-bottom: 2em; /* Marge inférieure entre les éléments de la liste */
+}
+
+.feature-icon {
+  font-size: 1.5em; /* Taille de l'icône de la fonctionnalité */
+  margin-right: 1em; /* Marge droite après l'icône */
+}
+
+.feature-title {
+  font-size: 1.2em; /* Taille de police du titre de la fonctionnalité */
+  font-weight: bold; /* Poids du titre de la fonctionnalité */
+}
+
+.feature-description {
+  font-size: 1em; /* Taille de police de la description de la fonctionnalité */
+  line-height: 1.5; /* Espacement entre les lignes de la description de la fonctionnalité */
+}
+
+/* Style pour la section "Témoignages" */
+.testimonials {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.testimonials-list {
+  list-style: none; /* Supprime les puces des éléments de la liste */
+  padding: 0; /* Marge interne par défaut de la liste */
+}
+
+.testimonial-item {
+  margin-bottom: 2em; /* Marge inférieure entre les éléments de la liste */
+  border: 1px solid #ddd; /* Bordure autour de chaque témoignage */
+  padding: 1em; /* Marge interne autour du contenu du témoignage */
+}
