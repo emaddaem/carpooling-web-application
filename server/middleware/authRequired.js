@@ -11,9 +11,9 @@ export const requireAuth = async (req, res, next) => {
     }
     const token = authorization.split('Bearer ')[1]
     try {
-        const {_mail} = jwt.verify(token, process.env.SECRET)
-        if(_mail) {
-            const user = await User.findBy('Email', _mail)
+        const {_id} = jwt.verify(token, process.env.SECRET)
+        if(_id) {
+            const user = await User.findBy('ID', _id)
             const uid = user[0]?.ID
             if(uid){
                 req.user = uid

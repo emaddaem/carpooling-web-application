@@ -1,28 +1,35 @@
-import Driver from "../models/Driver.js"
-import Admin from "../models/Admin.js"
-import Passenger from "../models/Passenger.js"
 import pool from "../config/dbConfig.js"
 
 const General = {
     getDriverID: async (uid) => {
-        const passenger = await Passenger.findBy('UserId', uid)
-        const pid = passenger[0]?.ID
-        if(!pid) throw "TC - Authorization required 1"
-        const driver = await Driver.findBy('PassengerId', pid)
-        const did = driver[0]?.ID
-        if(!did) throw "TC - Authorization required 2"
-        return did
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT D.ID as did FROM Users U JOIN Passengers P ON U.ID = P.UserId AND U.ID = ? JOIN Drivers D ON D.ID = P.DriverId'
+            pool.query(query, [uid], (error, results) => {
+                if (error) reject(error)
+                console.log(results[0])
+                resolve(results[0])
+            })
+        })
     },
     getPassengerID: async (uid) => {
-        const passenger = await Passenger.findBy('UserId', uid)
-        const pid = passenger[0]?.ID
-        if(!pid) throw "TC: Authorization required"
-        return pid
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT P.ID as pid FROM Users U JOIN Passengers P ON U.ID = P.UserId AND U.ID = ?'
+            pool.query(query, [uid], (error, results) => {
+                if (error) reject(error)
+                console.log(results[0].pid)
+                resolve(results[0].pid)
+            })
+        })
     },
     getAdminID: async (uid) => {
-        const pid = await Admin.findBy('UserId', uid)
-        if(!pid) throw "TC: Authorization required"
-        return pid
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT A.ID FROM Users U JOIN Admins A ON U.ID = A.UserId AND U.ID = ?'
+            pool.query(query, [uid], (error, results) => {
+                if (error) reject(error)
+                console.log(results[0]);
+                resolve(results[0])
+            })
+        })
     },
     get: async (tablename) => {
         return new Promise(async (resolve, reject) => {
@@ -65,7 +72,6 @@ const General = {
             const query = 'UPDATE ' + tablename + ' SET ? WHERE ID = ?'
             pool.query(query, [data, id], (error, results) => {
                 if (error) reject(error)
-                console.log("🚀 ~ pool.query ~ results:", results)
                 resolve(results)
             })
         })

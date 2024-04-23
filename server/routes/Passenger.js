@@ -8,6 +8,6 @@ router.post('/login', LogIn)
 router.post('/signup', SignUp)
 router.get('/get', requireAuth, GetPassengers)
 router.post('/update', requireAuth, UpdatePassenger)
-router.post('/delete/:pid', requireAuth, DeletePassenger)
+router.post('/delete', requireAuth, DeletePassenger)
 
 export default router

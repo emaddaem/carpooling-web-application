@@ -23,7 +23,13 @@ pool.query(passengerSchema, (error) => {
 
 const Passenger = {
     get: async () => {
-        return General.get('Passengers')
+        return new Promise(async (resolve, reject) => {
+            const queryUser = 'SELECT FirstName, LastName, Email, PhoneNumber, Nationality, Avatar, Sexe, CIN, BirthOfDate FROM Users u JOIN Passengers p ON p.UserId = u.ID'
+            pool.query(queryUser, (error, results) => {
+                if (error) reject(error)
+                resolve(results)
+            })
+        })
     },
     create: async (ID) => {
         return new Promise(async (resolve, reject) => {
@@ -43,12 +49,14 @@ const Passenger = {
     login: async function ({ email, password }) {
         return new Promise(async (resolve, reject) => {
             const user = await User.findBy('Email', email)
-            const {ID, Email, Password} = user[0]
-            const passenger = await this.findBy('ID', ID)
-            if (passenger) {
-                const match = await bcrypt.compare(password, Password)
-                if (match) resolve(Email)
-                else reject('Password not matching !!')
+            if(user[0]) {
+                const {ID, Password} = user[0]
+                const passenger = await this.findBy('userId', ID)
+                if (passenger) {
+                    const match = await bcrypt.compare(password, Password)
+                    if (match) resolve(ID)
+                    else reject('Password not matching !!')
+                } else reject('Passenger not found !!')
             } else reject('User not found !!')
         })
     },

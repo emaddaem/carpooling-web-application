@@ -31,7 +31,13 @@ const tabName = 'Trips'
 
 const Trip = {
     get: async () => {
-        return General.get(tabName)
+        return new Promise(async(resolve, reject) => {
+            const query = 'SELECT t.*, p.ID, Languages, u.ID,FirstName, LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON d.passengerId = p.ID JOIN Users u ON p.userId = u.ID'
+            pool.query(query, (error, result) => {
+                if(error) reject(error)
+                resolve(result)
+            })
+        })
     },
     add: async (trip) => {
         return General.add(tabName, trip)

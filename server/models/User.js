@@ -28,6 +28,8 @@ pool.query(userSchema, (error, results, fields) => {
     }
 })
 
+const tabName = 'Users'
+
 const User = {
     create: async (user) => {
         return new Promise(async (resolve, reject) => {
@@ -41,10 +43,10 @@ const User = {
         })
     },
     findBy: async (col, value) => {
-        return General.findBy('Users', col, value)
+        return General.findBy(tabName, col, value)
     },
     countBy: async (col, value) => {
-        return General.countBy('Users', col, value)
+        return General.countBy(tabName, col, value)
     }
 }
 
