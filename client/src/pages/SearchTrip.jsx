@@ -13,7 +13,7 @@ export const SearchTrip = () => {
   useEffect(() => {
     const fetchTrips = async () => {
       try {
-        const response = await axios.get("http://localhost:9000/trip/get");
+        const response = await axios.get("http://localhost:5001/trip/get");
 
         setTrips(response.data.results);
       } catch (error) {

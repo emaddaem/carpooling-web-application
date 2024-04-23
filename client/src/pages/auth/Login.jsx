@@ -20,7 +20,7 @@ export const Login = () => {
     event.preventDefault();
 
     try {
-      const result = await axios.post("http://localhost:9000/passenger/login", {
+      const result = await axios.post("http://localhost:5001/passenger/login", {
         email,
         password,
       });

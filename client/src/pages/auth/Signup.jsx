@@ -31,7 +31,7 @@ export const Signup = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.post("http://localhost:9000/passenger/signup", passenger);
+      await axios.post("http://localhost:5001/passenger/signup", passenger);
 
       // alert("Votre compte a été créé. Connectez vous !");
 
