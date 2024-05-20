@@ -1,0 +1,51 @@
+.navbar {
+  background-color: #edf5ff; /* Couleur de fond de la barre de navigation */
+  color: #fff; /* Couleur du texte de la barre de navigation */
+  /*padding: 0.2em 0; /* Espacement autour du contenu de la barre de navigation */
+  /* padding-left: 1.5em; */
+  display: flex; /* Active la disposition flexbox */
+}
+
+.navbar .left-links {
+  display: flex; /* Active la disposition flexbox */
+  align-items: center; /* Aligne les éléments verticalement au centre */
+  margin-right: auto; /* Déplace le logo vers la gauche */
+}
+
+.navbar .navbar-brand img {
+  max-width: 140px;
+  margin: 6px 0;
+  margin-left: 8px;
+}
+
+.navbar .right-links {
+  display: flex; /* Active la disposition flexbox */
+  list-style: none; /* Supprime les puces des éléments de la liste */
+}
+
+.navbar .nav-item {
+  display: flex;
+  /* align-items: center; */
+  /* padding: 0 15px; */
+}
+
+.navbar .nav-link:hover {
+  background-color: #dfebff;
+}
+
+.navbar .nav-link {
+  display: flex;
+  align-items: center;
+  letter-spacing: 1px;
+  color: #171717; /* Couleur des liens de navigation */
+  text-decoration: none; /* Supprime le soulignement des liens */
+  font-size: 1em; /* Taille de la police des liens */
+  /*padding: 1em 1.4em; /* Espacement autour du contenu de la barre de navigation */
+  cursor: pointer;
+  padding: 0 15px;
+}
+
+/* .nav-link:hover {
+  color: #ff5349;
+  background-color: #f0f0f1;
+} */

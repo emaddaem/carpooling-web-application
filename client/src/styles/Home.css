@@ -1,0 +1,175 @@
+/* Style global pour la page d'accueil */
+.home .home {
+  /*padding: 2em 4em; /* Marge interne autour du contenu de la page d'accueil */
+  background-color: #ffffff; /* Couleur de fond par défaut */ /*prev: #d0c6ff*/ /*prev2 : F0F0F1~*/
+}
+
+.home .sections-container {
+  padding: 2em 4em; /* Marge interne autour du contenu de la page d'accueil */
+}
+
+/* Style pour la section bannière (Hero) */
+.home .hero {
+  text-align: center; /* Centre le contenu de la bannière */
+  /*margin-bottom: 3em; /* Marge inférieure pour séparer de la section suivante */
+  background-image: url("../assets/images/carpool-image1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 300px;
+  padding: 15px;
+}
+
+.home .hero .hero-subtitle h2 {
+  text-align: right;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  margin-top: 60px;
+  /* font-family: Verdana, Geneva, Tahoma, sans-serif; */
+  /* font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif; */
+  /* font-family: Calibri, 'Trebuchet MS', sans-serif; */
+  /* font-family: Caviar Dreams; */
+  font-family: "Trebuchet MS", sans-serif;
+
+  /* font-family: Lucida Sans Unicode; */
+  text-shadow: 0.5px 0.5px 12px #bac2ff;
+  letter-spacing: 1px;
+}
+
+.home .hero .hero-subtitle p {
+  text-align: left;
+  color: #35394e;
+  letter-spacing: 1px;
+  font-size: 20px;
+  font-weight: 400;
+  /* font-family: Verdana, Geneva, Tahoma, sans-serif; */
+  font-family: "Trebuchet MS", sans-serif;
+  /* font-family: Calibri, 'Trebuchet MS', sans-serif; */
+  /* font-family: Caviar Dreams; */
+  /* font-family: Lucida Sans Unicode; */
+  text-shadow: 5px 5px 12px #35394e;
+}
+
+.home .hero button {
+  /* margin-top: 6em; */
+}
+
+.home .hero img {
+  /* position: absolute; */
+  /* top: 0; */
+  /* max-height: 15%; */
+  max-width: 15%;
+}
+
+.home .hero-title {
+  font-size: 3em; /* Taille de police du titre principal */
+  font-weight: bold; /* Poids du titre principal */
+  margin-bottom: 1em; /* Marge inférieure après le titre */
+}
+
+.home .hero-button {
+  /* margin-top: 45px; */
+  background-color: #35394e; /* Couleur d'arrière-plan du bouton */
+  border-radius: 5px;
+  color: #fff; /* Couleur du texte du bouton */ /* prev: #fff*/
+  padding: 0.8em 0.9em; /* Rembourrage interne du bouton */
+  border: none; /* Supprime la bordure par défaut du bouton */
+  font-size: 1em; /* Taille de police du texte du bouton */
+  cursor: pointer; /* Affiche un curseur de pointeur lors du survol */
+  transition: background-color 0.3s ease; /* Effet de transition sur la couleur d'arrière-plan du bouton au survol */
+}
+
+.home .hero-button:hover {
+  background-color: #3f53f2; /* Couleur d'arrière-plan du bouton au survol */
+}
+
+/* Style pour la section "À propos" */
+.home .about {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.home .about-text {
+  font-size: 22px; /* Taille de police du texte de la section "À propos" */
+  /* font-family: Caviar Dreams; */
+  /* font-family: Verdana, Geneva, Tahoma, sans-serif; */
+  font-family: "Trebuchet MS", "Gill Sans", "Gill Sans MT", Calibri,
+    "Trebuchet MS", sans-serif;
+  /* font-family: Calibri, 'Trebuchet MS', sans-serif; */
+  font-weight: 500;
+  line-height: 1.6; /* Espacement entre les lignes du texte de la section "À propos" */
+  border-radius: 8px;
+  /* border-left: 3px solid #3f53f2;
+  border-top: 3px solid #3f53f2; */
+
+  border-left: 3px solid #3f53f2;
+  padding-left: 5px;
+  text-shadow: 0.5px 0.5px 16px #bac2ff;
+  /* border-bottom: 2px solid #3f53f2; */
+}
+
+/* Style pour la section "Fonctionnalités" */
+.home .features {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.home .features-list {
+  list-style: none; /* Supprime les puces des éléments de la liste */
+  padding: 0; /* Marge interne par défaut de la liste */
+}
+
+.home .feature-item {
+  margin-bottom: 2em; /* Marge inférieure entre les éléments de la liste */
+}
+
+.home .feature-item div {
+  max-width: 50%;
+}
+
+.second-feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.home .feature-icon {
+  font-size: 1.5em; /* Taille de l'icône de la fonctionnalité */
+  margin-right: 1em; /* Marge droite après l'icône */
+}
+
+.home .feature-title {
+  font-size: 1.2em; /* Taille de police du titre de la fonctionnalité */
+  font-weight: bold; /* Poids du titre de la fonctionnalité */
+}
+
+.home .feature-description {
+  font-size: 1em; /* Taille de police de la description de la fonctionnalité */
+  line-height: 1.5; /* Espacement entre les lignes de la description de la fonctionnalité */
+}
+
+/* Style pour la section "Témoignages" */
+.home .testimonials {
+  text-align: left; /* Aligne le contenu à gauche */
+  margin-bottom: 4em; /* Marge inférieure pour séparer de la section suivante */
+}
+
+.home .testimonials h2 {
+  margin-bottom: 12px;
+}
+
+.home .testimonials-list {
+  list-style: none; /* Supprime les puces des éléments de la liste */
+  padding: 0; /* Marge interne par défaut de la liste */
+  display: flex;
+  gap: 1em;
+}
+
+.home .testimonial-item {
+  margin-bottom: 2em; /* Marge inférieure entre les éléments de la liste */
+  border: 1px solid #ddd; /* Bordure autour de chaque témoignage */
+  padding: 1em; /* Marge interne autour du contenu du témoignage */
+  max-width: 50%;
+}
+

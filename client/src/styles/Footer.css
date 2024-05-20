@@ -1,0 +1,31 @@
+.footer {
+  background-color: #7d9dfc; /* Couleur de fond du pied de page */
+  color: #fff; /* Couleur du texte du pied de page */
+  padding: 1em 2em; /* Espacement autour du contenu du pied de page */
+  text-align: center; /* Centre le contenu du pied de page */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.footer-links {
+  list-style: none; /* Supprime les puces des éléments de la liste */
+  margin: 0; /* Supprime le marge par défaut */
+  padding: 0; /* Supprime le padding par défaut */
+}
+
+.footer-item {
+  display: inline-block; /* Affiche les éléments de la liste horizontalement */
+  margin-right: 1em; /* Espacement entre les éléments de la liste */
+}
+
+.link {
+  color: #fff; /* Couleur des liens de navigation */
+  text-decoration: none; /* Supprime le soulignement des liens */
+  font-size: 0.9em; /* Taille de la police des liens */
+}
+
+.link:hover {
+  /* Style pour le survol des liens */
+  color: #ddd; /* Couleur du texte lors du survol */
+}
