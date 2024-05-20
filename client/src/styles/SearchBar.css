@@ -1,32 +1,111 @@
 .search-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 2em;
-  }
-  
-  .search-bar-inputs {
-    display: flex;
-    margin-bottom: 1em;
-  }
-  
-  .search-bar-inputs input {
-    padding: 1em;
-    border: 1px solid #ccc;
-    margin-right: 1em;
-    flex-grow: 1; /* Permet à l'input de s'étendre pour remplir l'espace disponible */
-  }
-  
-  .search-bar-button {
-    background-color: #007bff;
-    color: #fff;
-    padding: 1em 2em;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .search-bar-button:hover {
-    background-color: #0056b3;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* margin-bottom: 2em; */
+  margin: 2em auto;
+}
+
+.search-bar-inputs {
+  display: flex;
+  /* margin: 0.8em; */
+  border: 1px solid #333; /* Add a subtle border to the input */
+  /* background-color: rgb(239, 243, 255); */
+  background-color: #f4f9ff; /*was #EFF3FF */
+  /* padding: 2px 16px; */
+  /* padding-left: 4px; */
+  border-radius: 16px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.search-bar-inputs .ArrowsLeftRight-button {
+  display: flex;
+  align-items: center;
+  background: none; /*  Remove default button background */
+  border: none; /*  Remove default button border */
+  /* padding: 0 9px; /*  Add some padding for visual separation */
+  cursor: pointer; /*  Indicate clickable behavior */
+  outline: none; /*  Remove default button outline */
+  color: inherit; /*  Inherit font color from parent element */
+  font: inherit; /*  Inherit font styles from parent element */
+  transition: background-color 0.1s ease-in-out; /*  Smooth transition effect */
+}
+
+.search-bar-inputs .ArrowsLeftRight-icon {
+  color: #5e79f6;
+  padding: 4px 4px;
+}
+.search-bar-inputs .ArrowsLeftRight-icon:hover {
+  background-color: #dbeafe;
+  border-radius: 6px;
+}
+
+.passenger-count {
+  display: flex; /* Arrange buttons and input horizontally */
+  align-items: center; /* Align vertically */
+}
+
+/* .passenger-count .MuiIconButton-root {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  transition: background-color 0.1s ease-in-out;
+} */
+
+.passenger-count .icon-button:hover {
+  color: #5e79f6; /* Customize hover color */
+}
+
+.passenger-count .icon-button {
+  color: #7d9dfc;
+  /* padding: 6px 6px; */
+}
+
+/*.passenger-count input {
+  /* padding: 0.9em 0;
+  /* border: 1px solid #bababa; /* Add a subtle border to the input */
+/* border-radius: 4px; /* Rounded corners for a softer look */
+/* color: inherit; /* Inherit font color from parent element */
+/* font: inherit; /* Inherit font styles from parent element */
+/* text-align: center; /* Center text within the input */
+/* background-color: #edf5ff; /* Light background for the input */
+/* cursor: default; /* Remove pointer cursor as it's disabled 
+}*/
+
+.passenger-count .passengers-number-field {
+  display: flex;
+  align-items: center;
+  padding: 0.9em 2em;
+  /* margin: 0 0.2em; */
+  border: 1px solid #bababa; /* Add a subtle border to the input */
+  border-radius: 4px; /* Rounded corners for a softer look */
+  /*margin-left: 8px; /* Add some margin for separation */
+  /*text-align: center; /* Center text within the input */
+}
+
+.passenger-count .passengers-number-field span{
+  font-size: 18px;
+
+}
+
+.search-bar-button {
+  background-color: #7d9dfc;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-left: 1px solid #bababa;
+  padding: 0 22px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  transition: background-color 0.3s ease;
+}
+
+.search-bar-button:hover {
+  background-color: #5e79f6;
+}

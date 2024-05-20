@@ -1,6 +1,7 @@
 import  jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
-import User from '../models/User.js';
+import Passenger from '../models/Passenger.js';
+import Admin from '../models/Admin.js';
 
 dotenv.config();
 
@@ -11,15 +12,25 @@ export const requireAuth = async (req, res, next) => {
     }
     const token = authorization.split('Bearer ')[1]
     try {
-        const {_id} = jwt.verify(token, process.env.SECRET)
-        if(_id) {
-            const user = await User.findBy('ID', _id)
-            const uid = user[0]?.ID
-            if(uid){
-                req.user = uid
-                next()
-            }else
-                res.status(404).json({error: 'User not found!!'})
+        const {_id, _user} = jwt.verify(token, process.env.SECRET)
+        if(_id && _user) {
+            var user
+            if (_user == 'admin'){
+                user = await Admin.findBy('ID', _id)
+                const aid = user[0]?.ID
+                if(aid){
+                    req.admin = aid
+                    return next()
+                }
+            } else if (_user == 'passenger'){
+                user = await Passenger.findBy('ID', _id)
+                const pid = user[0]?.ID
+                if(pid){
+                    req.passenger = pid
+                    return next()
+                }
+            }
+            res.status(404).json({error: 'User not found!!'})
         }else
             res.status(401).json({error: 'Token not verified !!'})
     } catch (error) {

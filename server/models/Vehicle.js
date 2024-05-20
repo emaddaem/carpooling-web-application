@@ -6,15 +6,16 @@ const vehicleSchema =
     `
         CREATE TABLE IF NOT EXISTS Vehicles (
             ID INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-            PassengerId INT  NOT NULL,
-            Marque VARCHAR(255) NOT NULL,
-            Modele VARCHAR(255)  NOT NULL,
+            DriverId INT NOT NULL,
+            Brand VARCHAR(255) NOT NULL,
+            Model VARCHAR(255) NOT NULL,
             Type VARCHAR(255) NOT NULL,
             Color VARCHAR(255) NOT NULL,
-            PlaqueImmatriculation VARCHAR(15)  NOT NULL,
-            YearImmatriculation INT  NOT NULL,
-            Capacity INT  NOT NULL,
-            CONSTRAINT fk_Passenger_Vehicle FOREIGN KEY (PassengerId) REFERENCES Passengers(ID)
+            numberPlate VARCHAR(15) NOT NULL,
+            YearOfRegistration INT NOT NULL,
+            Capacity INT NOT NULL,
+            CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP() NOT NULL,
+            CONSTRAINT fk_Driver_Vehicle FOREIGN KEY (DriverId) REFERENCES Drivers(ID)
         )
     `
 

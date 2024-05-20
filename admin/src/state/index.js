@@ -1,7 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
+import Cookies from "js-cookie";
+
+if(!Cookies.get('mode')) {
+    Cookies.set('mode', 'light', {expires: 1})
+}
 
 const initialState = {
-    mode: 'light'
+    mode: Cookies.get('mode')
 };
 
 export const globalSlice = createSlice({
@@ -9,7 +14,9 @@ export const globalSlice = createSlice({
     initialState,
     reducers: {
         setMode: (state) => {
-            state.mode = state.mode === 'light' ? 'dark' : 'light'
+            const newMode = state.mode === 'light' ? 'dark' : 'light';
+            Cookies.set('mode', newMode);
+            state.mode = newMode;
         }
     }
 });

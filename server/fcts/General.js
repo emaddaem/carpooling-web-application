@@ -3,11 +3,10 @@ import pool from "../config/dbConfig.js"
 const General = {
     getDriverID: async (uid) => {
         return new Promise(async (resolve, reject) => {
-            const query = 'SELECT D.ID as did FROM Users U JOIN Passengers P ON U.ID = P.UserId AND U.ID = ? JOIN Drivers D ON D.ID = P.DriverId'
+            const query = 'SELECT D.ID as did FROM Users U JOIN Passengers P ON U.ID = P.UserId AND U.ID = ? JOIN Drivers D ON P.ID = D.PassengerId'
             pool.query(query, [uid], (error, results) => {
                 if (error) reject(error)
-                console.log(results[0])
-                resolve(results[0])
+                resolve(results[0].did)
             })
         })
     },
@@ -16,18 +15,44 @@ const General = {
             const query = 'SELECT P.ID as pid FROM Users U JOIN Passengers P ON U.ID = P.UserId AND U.ID = ?'
             pool.query(query, [uid], (error, results) => {
                 if (error) reject(error)
-                console.log(results[0].pid)
                 resolve(results[0].pid)
             })
         })
     },
     getAdminID: async (uid) => {
         return new Promise(async (resolve, reject) => {
-            const query = 'SELECT A.ID FROM Users U JOIN Admins A ON U.ID = A.UserId AND U.ID = ?'
+            const query = 'SELECT A.ID as aid FROM Users U JOIN Admins A ON U.ID = A.UserId AND U.ID = ?'
             pool.query(query, [uid], (error, results) => {
                 if (error) reject(error)
-                console.log(results[0]);
-                resolve(results[0])
+                resolve(results[0].aid)
+            })
+        })
+    },
+    getUserIDfromPassengerID: async (pid) => {
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT UserId FROM Passengers WHERE ID = ?'
+            pool.query(query, [pid], (error, results) => {
+                if (error) reject(error)
+                resolve(results[0].userId)
+            })
+        })
+    },
+    getUserIDfromAdminID: async (aid) => {
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT userId FROM Admins WHERE ID = ?'
+            pool.query(query, [aid], (error, results) => {
+                if (error) reject(error)
+                resolve(results[0].userId)
+            })
+        })
+    },
+    getVehicleID: async (did) => {
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT V.ID as vid FROM Vehicles V JOIN Drivers D ON V.DriverId = D.ID AND D.ID = ?'
+            pool.query(query, [did], (error, results) => {
+                if (error) reject(error)
+                console.log(results[0].vid)
+                resolve(results[0].vid)
             })
         })
     },

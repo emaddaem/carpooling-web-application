@@ -3,14 +3,14 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Roboto', sans-serif; /* Police de base par défaut */
+  font-family: "Roboto", sans-serif; /* Police de base par défaut */
 }
 
 /* Styles globaux de l'application */
 body {
   font-size: 16px; /* Taille de police de base */
   line-height: 1.5; /* Espacement entre les lignes */
-  background-color: #2b2934; /* Couleur de fond par défaut */ /*prev: #f5f5f5*/
+  background-color: #edf0ff; /* Couleur de fond par défaut */ /*prev: #f5f5f5*/
   color: #333; /* Couleur de texte par défaut */ /*prev: #333*/
 }
 
@@ -23,3 +23,20 @@ body {
 .home {
   min-height: 100vh;
 }
+
+/* 
+color palette for blue color :  
+'portage': {
+        '50': '#edf5ff',
+        '100': '#dfebff',
+        '200': '#c5daff',
+        '300': '#a2c1ff',
+        '400': '#7d9dfc',
+        '500': '#5e79f6',
+        '600': '#4153ea',
+        '700': '#3340cf',
+        '800': '#2c38a7',
+        '900': '#2b3684',
+        '950': '#191d4d',
+    },
+*/

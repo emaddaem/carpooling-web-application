@@ -5,10 +5,10 @@ const commentSchema =
     `
         CREATE TABLE IF NOT EXISTS Comments (
             ID INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-            PassengerId INT  NOT NULL,
-            DriverId INT  NOT NULL,
-            Comment_Date VARCHAR(50)  NOT NULL,
-            Content TEXT  NOT NULL,
+            PassengerId INT NOT NULL,
+            DriverId INT NOT NULL,
+            Content TEXT NOT NULL,
+            CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP() NOT NULL,
             CONSTRAINT fk_Driver_Comment FOREIGN KEY (DriverId) REFERENCES Drivers(ID),
             CONSTRAINT fk_Passenger_Comment FOREIGN KEY (PassengerId) REFERENCES Passengers(ID)
         )

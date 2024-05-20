@@ -3,6 +3,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import logo from "../assets/images/logo.png";
+import { MagnifyingGlass, NotePencil, SignIn, User } from "phosphor-react";
 
 export const NavBar = () => {
   const [cookies, setCookies] = useCookies(["access_token"]);
@@ -26,15 +27,17 @@ export const NavBar = () => {
       <ul className="right-links">
         <li className="nav-item">
           <Link to="/search-trip" className="nav-link">
-            Rechercher
+            <MagnifyingGlass size={22} color="#3f53f2" />
+            &nbsp;Rechercher
           </Link>
         </li>
 
         {!cookies.access_token ? (
-          <div>
+          <>
             <li className="nav-item">
               <Link to="/login" className="nav-link">
-                Se connecter
+                <SignIn size={22} color="#3f53f2" />
+                &nbsp;Se connecter
               </Link>
             </li>
 
@@ -43,12 +46,20 @@ export const NavBar = () => {
                 S'inscrire
               </Link>
             </li>
-          </div>
+          </>
         ) : (
-          <div>
+          <>
+            <li className="nav-item">
+              <Link to="/create-trip" className="nav-link">
+                <NotePencil size={22} color="#3f53f2" />
+                &nbsp;Créer un trajet
+              </Link>
+            </li>
+
             <li className="nav-item">
               <Link to="/mon-compte" className="nav-link">
-                Mon Compte
+                <User size={22} color="#3f53f2" />
+                &nbsp;Mon Compte
               </Link>
             </li>
 
@@ -61,7 +72,7 @@ export const NavBar = () => {
                 Se déconnecter
               </span>
             </li>
-          </div>
+          </>
         )}
       </ul>
     </nav>

@@ -1,9 +1,9 @@
-// import express from 'express'
-// import { LogIn, SignUp } from '../controllers/PassengerController.js'
+import express from 'express'
+import { LogIn, SignUp } from '../controllers/UserController.js'
 
-// const router = express.Router()
+const router = express.Router()
 
-// router.post('/login', LogIn)
-// router.post('/signup', SignUp)
+router.post('/login', LogIn)
+router.post('/signup', SignUp)
 
-// export default router
+export default router

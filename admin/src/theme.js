@@ -1,14 +1,14 @@
 export const tokensDark = {
     primary: {
-        100: "#cedadb",
-        200: "#9eb5b7",
-        300: "#6d8f92",
-        400: "#3d6a6e",
-        500: "#0c454a",
-        600: "#0a373b",
-        700: "#07292c",
-        800: "#051c1e",
-        900: "#020e0f"
+        100: "#cfcfd2",
+        200: "#a0a0a5",
+        300: "#707077",
+        400: "#41414a",
+        500: "#11111d",
+        600: "#0e0e17",
+        700: "#0a0a11",
+        800: "#07070c",
+        900: "#030306"
     },
     secondary: {
         100: "#ffffff",
@@ -59,34 +59,35 @@ export const themeSettings = (mode) => {
                 {
                     primary: {
                         ...tokensDark.primary,
-                        main: tokensDark.primary[500]   // Il est important d'ajouter 'main' proprieté
+                        main: '#0b0b10',   // Il est important d'ajouter 'main' proprieté
+                        secMain: '#131316'
                     },
                     secondary: {
                         ...tokensDark.secondary,
                         main: tokensDark.secondary[500]
                     },
-                    neutral: {
+                    grey: {
                         ...tokensDark.grey,
                         main: tokensDark.grey[500]
                     },
                     background: {
-                        default: tokensDark.primary[500]
+                        default: '#0b0b10'
                     }
                 } : {
                     primary: {
                         ...tokensLight.primary,
-                        main: tokensLight.primary[500]
+                        main: tokensLight.primary[500],
                     },
                     secondary: {
                         ...tokensLight.secondary,
                         main: tokensLight.secondary[500]
                     },
-                    neutral: {
+                    grey: {
                         ...tokensLight.grey,
-                        main: tokensLight.grey[500]
+                        main: tokensLight.grey[500],
                     },
                     background: {
-                        default: tokensLight.secondary[500]
+                        default: tokensLight.grey[900]
                     }
                 }
             )

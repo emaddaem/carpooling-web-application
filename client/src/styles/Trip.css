@@ -1,0 +1,203 @@
+.trip-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.trip-container .trip-header {
+  /* text-align: center; */
+  margin-bottom: 20px;
+}
+
+.trip-container .trip-header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.trip-journey {
+  margin: 45px 0;
+  list-style-type: none;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1em;
+}
+
+.trip-info {
+  list-style-type: none;
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+}
+
+.trip-line-container {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* padding: 15px; */
+}
+
+.trip-line {
+  position: relative;
+  border: 1.5px solid #191d4d;
+  margin: 0 27px;
+}
+.trip-line::before,
+.trip-line::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  border: 2px solid rgb(1, 1, 1);
+  background: #fff;
+}
+.trip-line::before {
+  left: 0;
+  transform: translate(-100%, -50%);
+}
+.trip-line::after {
+  right: 0;
+  transform: translate(100%, -50%);
+}
+
+/* Departure and arrival information */
+.trip-depart-date,
+.trip-journey_duration,
+.trip-arrive-date {
+  opacity: 0.7;
+  text-align: center;
+}
+
+.trip-depart-date,
+.trip-arrive-date {
+  color: #191d4d;
+  font-weight: bold;
+}
+
+.trip-journey_duration {
+  font-size: 14px;
+}
+
+/* City information */
+.trip-city-depart,
+.trip-city-arrive {
+  font-size: 16px; /* Larger for emphasis */
+}
+
+.trip-city-depart::after {
+  font-size: 12px; /* Adjust size as needed */
+  margin: 0 5px; /* Add some padding around the separator */
+}
+
+/* .trip-container .time-place span:first-child {
+  font-weight: bold;
+} */
+
+/* .trip-container .duration {
+  text-align: center;
+} */
+
+.trip-container .trip-price {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.trip-container .trip-price .trip-price-amount {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.trip-container .trip-driver-info {
+  display: flex;
+  /* align-items: center; */
+  /* margin-bottom: 20px; */
+  margin: 20px 0;
+}
+
+.trip-container .trip-driver-profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+
+.trip-container .trip-details h2 {
+  /* margin: 0 0 10px 0; */
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.trip-driver-rate {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.trip-container .trip-details ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+
+.trip-container .trip-details ul li {
+  margin-bottom: 5px;
+}
+
+.trip-container .trip-details p {
+  margin-bottom: 5px;
+}
+
+.trip-container .trip-details .trip-contact-driver {
+  background-color: #5e79f6;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.trip-container .trip-car-info {
+  /* text-align: center; */
+  margin: 20px 0;
+}
+
+.trip-container .trip-car-info h3 {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.trip-container .trip-reservation-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #5e79f6;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+.trip-container .trip-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.trip-container .trip-footer ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+
+.trip-container .trip-footer ul li {
+  display: inline;
+  margin: 0 10px;
+}

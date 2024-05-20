@@ -7,14 +7,17 @@ const tripSchema =
         CREATE TABLE IF NOT EXISTS Trips (
             ID INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
             DriverId INT NOT NULL,
-            CityDepart VARCHAR(50) NOT NULL,
-            CityArrive VARCHAR(50) NOT NULL,
-            DepartDate VARCHAR(50) NOT NULL,
-            ArriveDate VARCHAR(50) NOT NULL,
-            NomberOfPlace INT  NOT NULL,
-            Price NUMERIC NOT NULL,
+            VehicleId INT NOT NULL,
+            DepartureCity VARCHAR(50) NOT NULL,
+            CityToArrive VARCHAR(50) NOT NULL,
+            DepartureDate TIMESTAMP NOT NULL,
+            ArrivalDate TIMESTAMP NOT NULL,
+            NumberOfPlaces INT NOT NULL,
+            Price NUMERIC(10,2) NOT NULL,
             Description text NOT NULL,
-            Status VARCHAR(25)  NOT NULL,
+            Status INT NOT NULL,
+            CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP() NOT NULL,
+            CONSTRAINT fk_Vehicle_Trip FOREIGN KEY (VehicleId) REFERENCES Vehicles(ID),
             CONSTRAINT fk_Driver_Trip FOREIGN KEY (DriverId) REFERENCES Drivers(ID)
         )
     `
@@ -30,9 +33,37 @@ pool.query(tripSchema, (error) => {
 const tabName = 'Trips'
 
 const Trip = {
+    getTripsForAdmin: async ({page, pageSize}) => {
+        return new Promise(async(resolve, reject) => {
+            const offset = page * pageSize
+            const query = `SELECT t.ID as TID, t.DepartureCity, t.CityToArrive, t.DepartureDate, t.ArrivalDate, t.NumberOfPlaces, t.Price, t.Status, p.ID,
+                            u.LastName AS DLastName, u.Email AS DEmail, u.Avatar AS DAvatar, u.CIN AS DCIN, u.Nationality AS DNationality, u.Sexe AS DSexe, u.FirstName AS DFirstName,
+                            YEAR(NOW()) - YEAR(u.BirthOfDate) - (DATE_FORMAT(NOW(), '%m%d') < DATE_FORMAT(u.BirthOfDate,'%m%d')) AS DAge, u.PhoneNumber AS DPhoneNumber, v.Brand,
+                            v.Model, v.Type, v.YearOfRegistration, v.Capacity FROM Trips t JOIN Vehicles v ON t.VehicleId = v.ID JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p
+                            ON d.passengerId = p.ID JOIN Users u ON p.userId = u.ID ORDER BY TID LIMIT ?, ?`
+            pool.query(query, [offset, pageSize], (error, result) => {
+                if(error) reject(error)
+                resolve(result)
+            })
+        })
+    },
+    getPassengersByTripID: async (TID) => {
+        return new Promise(async(resolve, reject) => {
+            const query = `SELECT p.ID as PID, FirstName, LastName, PhoneNumber, Sexe, Nationality, YEAR(NOW()) - YEAR(BirthOfDate) - (DATE_FORMAT(NOW(), '%m%d') < DATE_FORMAT(BirthOfDate,'%m%d')) AS Age, Avatar
+                            FROM Trips t JOIN Bookings b ON t.ID = b.TripId JOIN Passengers p ON p.ID = b.PassengerId JOIN Users u ON u.ID = p.UserId WHERE t.ID = ?`
+            pool.query(query, [TID], (error, result) => {
+                if(error) reject(error)
+                resolve(result)
+            })
+        })
+    },
     get: async () => {
         return new Promise(async(resolve, reject) => {
-            const query = 'SELECT t.*, p.ID, Languages, u.ID,FirstName, LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON d.passengerId = p.ID JOIN Users u ON p.userId = u.ID'
+            const query = ` SELECT DriverId, DepartureCity, CityToArrive, SUBSTRING_INDEX(DepartureDate, ' ', 1) as DepartureDateSeule,
+                            SUBSTRING_INDEX(DepartureDate, ' ', -1) as DepartureTimeSeule, SUBSTRING_INDEX(ArrivalDate, ' ', 1) as ArrivalDateSeule,
+                            SUBSTRING_INDEX(ArrivalDate, ' ', -1) as ArrivalTimeSeule, NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
+                            LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON 
+                            d.passengerId = p.ID JOIN Users u ON p.userId = u.ID`
             pool.query(query, (error, result) => {
                 if(error) reject(error)
                 resolve(result)
@@ -44,6 +75,15 @@ const Trip = {
     },
     findBy: async (col, value) => {
         return General.findBy(tabName, col, value)
+    },
+    count: async () => {
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT count(*) FROM Trips'
+            pool.query(query, (error, results) => {
+                if (error) reject(error)
+                resolve(results[0]['count(*)'])
+            })
+        })
     },
     countBy: async (col, value) => {
         return General.countBy(tabName, col, value)

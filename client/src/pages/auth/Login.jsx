@@ -3,8 +3,8 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
-import { Alert } from "@mui/material";
-import CheckIcon from "@mui/icons-material/Check";
+// import { Alert } from "@mui/material";
+// import CheckIcon from "@mui/icons-material/Check";
 
 export const Login = () => {
   const [_, setCookies] = useCookies(["access_token"]);
@@ -20,28 +20,30 @@ export const Login = () => {
     event.preventDefault();
 
     try {
-      const result = await axios.post("http://localhost:9000/passenger/login", {
+      const result = await axios.post("http://localhost:5001/passenger/login", {
         email,
         password,
       });
 
       setCookies("access_token", result.data.token);
-      // window.localStorage.setItem("userId", result.data.userId);
+      // window.localStorage.setItem("userID", result.data.userId);
+      // window.localStorage.setItem("PassengerId", result.data.PassengerId);
+      // window.localStorage.setItem("DriverId", result.data.DriverId);
 
       navigate("/");
     } catch (error) {
       // console.error(error);
-      setError(error.response?.data?.error || "An error occurred"); // Extract error message from response if available
+      setError(error.response?.data?.error || "Une erreur est survenue"); // Extract error message from response if available
     }
   };
 
   return (
     <div className="login-container">
-      {
+      {/* {
         <Alert icon={<CheckIcon fontSize="inherit" />} severity="success">
           Here is a gentle confirmation that your action was successful.
         </Alert>
-      }
+      } */}
       <form className="login-form" onSubmit={handleSubmit}>
         <h1 className="login-title">Connexion</h1>
         <label htmlFor="email" className="login-label">
@@ -76,7 +78,6 @@ export const Login = () => {
         </a>
         {error && <p className="login-error">{error}</p>}{" "}
       </form>
-      {/* Display error if it exists */}
     </div>
   );
 };

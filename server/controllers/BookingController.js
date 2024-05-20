@@ -1,26 +1,14 @@
-import General from "../fcts/General.js";
-import Booking from "../models/Booking.js";
-
-export const GetBookings = async (req, res) => {
-    try {
-        const results = await Booking.get();
-        res.status(200).json({ results })
-    } catch (error) {
-        res.status(404).json({ error })
-    }
-}
+import Booking from "../models/Booking.js"
 
 export const AddBooking = async (req, res) => {
     const booking = req.body
-    const uid = req.user
+    const pid = req.passenger
     try {
-        const pid = await General.getPassengerID(uid)
         booking.PassengerId = pid
         if (!booking.TripId || !booking.BookingDate || !booking.Status) {
-            throw "Missing all fields!";
+            throw "Missing all fields!"
         }
-        const results = await Booking.add(booking);
-        // if(results.)
+        const results = await Booking.add(booking)
         res.status(200).json({ results })
     } catch (error) {
         res.status(404).json({error})
@@ -30,7 +18,7 @@ export const AddBooking = async (req, res) => {
 export const FindBooking = async (req, res) => {
     const { col, value } = req.body
     try {
-        const results = await Booking.findBy(col, value);
+        const results = await Booking.findBy(col, value)
         res.status(200).json({ results })
     } catch (error) {
         res.status(404).json({error})
@@ -41,7 +29,7 @@ export const UpdateBooking = async (req, res) => {
     const booking = req.body
     const { bid } = req.params
     try {
-        const results = await Booking.update(booking, bid);
+        const results = await Booking.update(booking, bid)
         if(results.affectedRows === 1)
             res.status(200).json({results})
         else 
@@ -54,7 +42,7 @@ export const UpdateBooking = async (req, res) => {
 export const DeleteBooking = async (req, res) => {
     const { bid } = req.params
     try {
-        const results = await Booking.delete(bid);
+        const results = await Booking.delete(bid)
         if(results.affectedRows === 1)
             res.status(200).json({results})
         else 

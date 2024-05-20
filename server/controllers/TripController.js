@@ -25,7 +25,7 @@ export const AddTrip = async (req, res) => {
     const trip = req.body
     const uid = req.user
     try {
-        if (!trip.CityDepart || !trip.CityArrive || !trip.DepartDate || !trip.ArriveDate || !trip.NomberOfPlace || !trip.Price || !trip.Description || !trip.Status) {
+        if (!trip.CityDepart || !trip.CityArrive || !trip.DepartDate || !trip.ArriveDate || !trip.NomberOfPlace || !trip.Price || !trip.Description || !trip.Status || !trip.VehicleId) {
             throw "Missing all fields!"
         }
         let did

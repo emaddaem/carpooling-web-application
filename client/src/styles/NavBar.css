@@ -1,43 +1,51 @@
 .navbar {
-  background-color: #4F80E2; /* Couleur de fond de la barre de navigation */
+  background-color: #edf5ff; /* Couleur de fond de la barre de navigation */
   color: #fff; /* Couleur du texte de la barre de navigation */
-  padding: 0.2em 0; /* Espacement autour du contenu de la barre de navigation */
-  padding-left: 1.5em;
+  /*padding: 0.2em 0; /* Espacement autour du contenu de la barre de navigation */
+  /* padding-left: 1.5em; */
   display: flex; /* Active la disposition flexbox */
-  align-items: center; /* Aligne les éléments verticalement au centre */
 }
 
-.left-links {
+.navbar .left-links {
   display: flex; /* Active la disposition flexbox */
   align-items: center; /* Aligne les éléments verticalement au centre */
   margin-right: auto; /* Déplace le logo vers la gauche */
 }
 
-.navbar-brand img {
-  width: 200px;
+.navbar .navbar-brand img {
+  max-width: 140px;
+  margin: 6px 0;
+  margin-left: 8px;
 }
 
-.right-links {
+.navbar .right-links {
   display: flex; /* Active la disposition flexbox */
   list-style: none; /* Supprime les puces des éléments de la liste */
-  margin: 0; /* Supprime le marge par défaut */
-  padding: 0; /* Supprime le padding par défaut */
 }
 
-.nav-item {
-  /* margin-left: 1em; /* Espacement entre les éléments de la liste */
-  display: inline-block;
+.navbar .nav-item {
+  display: flex;
+  /* align-items: center; */
+  /* padding: 0 15px; */
 }
 
-.nav-link {
-  color: #fff; /* Couleur des liens de navigation */
+.navbar .nav-link:hover {
+  background-color: #dfebff;
+}
+
+.navbar .nav-link {
+  display: flex;
+  align-items: center;
+  letter-spacing: 1px;
+  color: #171717; /* Couleur des liens de navigation */
   text-decoration: none; /* Supprime le soulignement des liens */
   font-size: 1em; /* Taille de la police des liens */
-  padding: 1.6em 1.4em; /* Espacement autour du contenu de la barre de navigation */
+  /*padding: 1em 1.4em; /* Espacement autour du contenu de la barre de navigation */
+  cursor: pointer;
+  padding: 0 15px;
 }
 
-.nav-link:hover {
-  /* Style pour le survol des liens */
-  color: #FF5349; /* Couleur du texte lors du survol */
-  background-color: #F0F0F1;
-}
+/* .nav-link:hover {
+  color: #ff5349;
+  background-color: #f0f0f1;
+} */

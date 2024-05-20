@@ -1,0 +1,223 @@
+.trip-card-navigation-button {
+  background: none;
+  color: inherit;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+.trip-card-list__item {
+  /* margin-bottom: 15px; */
+  margin: 15px;
+  border-radius: 5px;
+  background-color: #fff; /* White background for trip items */
+  padding: 15px;
+  display: flex; /* Allow horizontal layout of trip details */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.trip-card-list__item:hover {
+  transform: translateY(-3px); /* Move 3px up on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* More prominent shadow on hover */
+}
+
+/* .trip-card-details {
+  flex: 1;
+}
+
+.city-depart,
+.city-arrive {
+  font-weight: bold;
+  color: #4f80e2;
+}
+
+.trip-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.trip-card-meta span {
+  margin: 0 10px;
+}
+
+.price2 {
+  color: #ff5349;
+  font-weight: bold;
+}
+
+.driver-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+} */
+
+/* Overall card styling */
+.trip-card-details {
+  flex: 1;
+  display: grid;
+  gap: 1em;
+  grid-template-rows: auto auto;
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 4px 10px;
+
+  /* margin: 8px; */
+}
+
+/* .trip-card-details  .trip-card-details-row-1 ul{ */
+.trip-card-details .trip-card-details-row-1 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5em;
+}
+
+/* .trip-card-details .trip-card-details-row-1 ul .trip-card-details-column-1{ */
+.trip-card-details .trip-card-details-row-1 .trip-card-details-column-1 {
+  list-style-type: none;
+  /* flex: 1; */
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  /* background-color: #fff;
+  border-radius: 5px;
+  padding: 15px;
+  margin: 8px; */
+}
+
+.trip-card-details .trip-card-details-row-1 .trip-card-details-column-2 {
+  list-style-type: none;
+}
+
+.trip-card-details .trip-card-details-row-2 {
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between; /* Align items horizontally */
+  align-items: center; /* Align items vertically */
+}
+
+.trip-card-details .trip-card-details-row-2 li {
+  list-style-type: none;
+}
+
+/* Trip info list styling */
+.trip-card-info {
+  list-style-type: none;
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+}
+
+.trip-card-line-container {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* padding: 15px; */
+}
+
+.trip-card-line {
+  position: relative;
+  border: 1.5px solid #191d4d;
+  margin: 0 26px;
+}
+.trip-card-line::before,
+.trip-card-line::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  border: 2px solid rgb(1, 1, 1);
+  background: #fff;
+}
+.trip-card-line::before {
+  left: 0;
+  transform: translate(-100%, -50%);
+}
+.trip-card-line::after {
+  right: 0;
+  transform: translate(100%, -50%);
+}
+
+/* Departure and arrival information */
+.trip-card-depart-date,
+.trip-card-journey_duration,
+.trip-card-arrive-date {
+  opacity: 0.7;
+  text-align: center;
+}
+
+.trip-card-depart-date,
+.trip-card-arrive-date {
+  color: #191d4d;
+  font-weight: bold;
+}
+
+.trip-card-journey_duration {
+  font-size: 14px;
+}
+
+/* City information */
+.trip-card-city-depart,
+.trip-card-city-arrive {
+  font-size: 16px; /* Larger for emphasis */
+}
+
+.trip-card-city-depart::after {
+  font-size: 12px; /* Adjust size as needed */
+  margin: 0 5px; /* Add some padding around the separator */
+}
+
+.driver-section .driver-info {
+  display: flex;
+  align-items: center;
+}
+
+/* Driver information */
+.driver-section .driver-info .driver-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Round the driver photo */
+  margin-right: 5px; /* Add some spacing between photo and name */
+}
+
+.driver-section .driver-info .driver-name {
+  trip-card-line-height: 18px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.driver-section .driver-name span {
+  font-weight: bold;
+}
+
+/* Rate information */
+.driver-rate {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+/* Price information */
+.price2 {
+  font-size: 18px; /* Larger and bold for emphasis */
+  font-weight: bold;
+  color: #2ecc71; /* Green for positive information */
+}
+
+/* Number of places information */
+.number-of-places {
+  display: flex;
+  align-items: center;
+  /* font-weight: bold; */
+  /*font-size: 18px; /* Slightly smaller */
+}
