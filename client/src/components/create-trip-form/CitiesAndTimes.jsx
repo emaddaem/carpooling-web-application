@@ -10,10 +10,10 @@ import { MapTrifold, Calendar } from "phosphor-react";
 export const CitiesAndTimes = ({
   trip,
   handleChange,
-  DepartDate,
-  ArriveDate,
-  setDepartDate,
-  setArriveDate,
+  DepartureDate,
+  ArrivalDate,
+  setDepartureDate,
+  setArrivalDate,
   setTrip,
 }) => {
   const citites = [
@@ -35,15 +35,15 @@ export const CitiesAndTimes = ({
         <div className="createTrip-form-group">
           {/* <MapTrifold size={22} color="#2c38a7" /> &nbsp; */}
 
-          <label className="createTrip-form-label" htmlFor="CityDepart">
+          <label className="createTrip-form-label" htmlFor="DepartureCity">
             <span style={{ display: "flex", alignItems: "center" }}>
               <MapTrifold size={22} color="#2c38a7" /> &nbsp; Ville de départ :
             </span>
           </label>
           <select
-            id="CityDepart"
-            name="CityDepart"
-            value={trip.CityDepart}
+            id="DepartureCity"
+            name="DepartureCity"
+            value={trip.DepartureCity}
             onChange={handleChange}
             // required
           >
@@ -57,15 +57,15 @@ export const CitiesAndTimes = ({
         </div>
 
         <div className="createTrip-form-group">
-          <label className="createTrip-form-label" htmlFor="CityArrive">
+          <label className="createTrip-form-label" htmlFor="CityToArrive">
             <span style={{ display: "flex", alignItems: "center" }}>
               <MapTrifold size={22} color="#2c38a7" /> &nbsp; Ville d'arrivée :
             </span>
           </label>
           <select
-            id="CityArrive"
-            name="CityArrive"
-            value={trip.CityArrive}
+            id="CityToArrive"
+            name="CityToArrive"
+            value={trip.CityToArrive}
             onChange={handleChange}
             // required
           >
@@ -89,7 +89,7 @@ export const CitiesAndTimes = ({
         <div className="createTrip-form-group">
           {/* <Calendar size={22} color="#2c38a7" /> &nbsp; */}
 
-          <label className="createTrip-form-label" htmlFor="DepartDate">
+          <label className="createTrip-form-label" htmlFor="DepartureDate">
             <span style={{ display: "flex", alignItems: "center" }}>
               <Calendar size={22} color="#2c38a7" /> &nbsp; Date de départ :
             </span>
@@ -99,14 +99,14 @@ export const CitiesAndTimes = ({
               <DateTimePicker
                 className="datetime-picker"
                 // label="Controlled picker"
-                id="DepartDate"
-                name="DepartDate"
-                value={DepartDate}
+                id="DepartureDate"
+                name="DepartureDate"
+                value={DepartureDate}
                 onChange={(selectedDateTime) => {
-                  setDepartDate(selectedDateTime);
+                  setDepartureDate(selectedDateTime);
                   setTrip({
                     ...trip,
-                    DepartDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    DepartureDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
                   });
                 }}
                 format="DD-MM-YYYY HH:mm"
@@ -116,7 +116,7 @@ export const CitiesAndTimes = ({
         </div>
 
         <div className="createTrip-form-group">
-          <label className="createTrip-form-label" htmlFor="ArriveDate">
+          <label className="createTrip-form-label" htmlFor="ArrivalDate">
             <span style={{ display: "flex", alignItems: "center" }}>
               <Calendar size={22} color="#2c38a7" /> &nbsp; Date d'arrivée :
             </span>
@@ -126,14 +126,14 @@ export const CitiesAndTimes = ({
               <DateTimePicker
                 className="datetime-picker"
                 // label="Controlled picker"
-                id="ArriveDate"
-                name="ArriveDate"
-                value={ArriveDate}
+                id="ArrivalDate"
+                name="ArrivalDate"
+                value={ArrivalDate}
                 onChange={(selectedDateTime) => {
-                  setArriveDate(selectedDateTime);
+                  setArrivalDate(selectedDateTime);
                   setTrip({
                     ...trip,
-                    ArriveDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    ArrivalDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
                   });
                 }}
                 format="DD-MM-YYYY HH:mm"
@@ -146,11 +146,11 @@ export const CitiesAndTimes = ({
 
     // <div>
     //   <div>
-    //     <label htmlFor="CityDepart">Departure City:</label>
+    //     <label htmlFor="DepartureCity">Departure City:</label>
     //     <select
-    //       id="CityDepart"
-    //       name="CityDepart"
-    //       value={trip.CityDepart}
+    //       id="DepartureCity"
+    //       name="DepartureCity"
+    //       value={trip.DepartureCity}
     //       onChange={handleChange}
     //       // required
     //     >
@@ -164,11 +164,11 @@ export const CitiesAndTimes = ({
     //   </div>
 
     //   <div>
-    //     <label htmlFor="CityArrive">Arrival City:</label>
+    //     <label htmlFor="CityToArrive">Arrival City:</label>
     //     <select
-    //       id="CityArrive"
-    //       name="CityArrive"
-    //       value={trip.CityArrive}
+    //       id="CityToArrive"
+    //       name="CityToArrive"
+    //       value={trip.CityToArrive}
     //       onChange={handleChange}
     //       // required
     //     >
@@ -182,12 +182,12 @@ export const CitiesAndTimes = ({
     //   </div>
 
     //   <div>
-    //     <label htmlFor="DepartDate">Departure Date:</label>
+    //     <label htmlFor="DepartureDate">Departure Date:</label>
     //     {/* <input
     //         type="date"
-    //         id="DepartDate"
-    //         name="DepartDate"
-    //         value={trip.DepartDate}
+    //         id="DepartureDate"
+    //         name="DepartureDate"
+    //         value={trip.DepartureDate}
     //         onChange={handleChange}
     //         // required
     //       /> */}
@@ -195,14 +195,14 @@ export const CitiesAndTimes = ({
     //       <DemoContainer components={["DateTimePicker"]}>
     //         <DateTimePicker
     //           label="Controlled picker"
-    //           id="DepartDate"
-    //           name="DepartDate"
-    //           value={DepartDate}
+    //           id="DepartureDate"
+    //           name="DepartureDate"
+    //           value={DepartureDate}
     //           onChange={(selectedDateTime) => {
-    //             setDepartDate(selectedDateTime);
+    //             setDepartureDate(selectedDateTime);
     //             setTrip({
     //               ...trip,
-    //               DepartDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+    //               DepartureDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
     //             });
     //           }}
     //           format="DD-MM-YYYY HH:mm"
@@ -212,12 +212,12 @@ export const CitiesAndTimes = ({
     //   </div>
 
     //   <div>
-    //     <label htmlFor="ArriveDate">Arrival Date:</label>
+    //     <label htmlFor="ArrivalDate">Arrival Date:</label>
     //     {/* <input
     //         type="date"
-    //         id="ArriveDate"
-    //         name="ArriveDate"
-    //         value={trip.ArriveDate}
+    //         id="ArrivalDate"
+    //         name="ArrivalDate"
+    //         value={trip.ArrivalDate}
     //         onChange={handleChange}
     //         // required
     //       /> */}
@@ -225,14 +225,14 @@ export const CitiesAndTimes = ({
     //       <DemoContainer components={["DateTimePicker"]}>
     //         <DateTimePicker
     //           label="Controlled picker"
-    //           id="ArriveDate"
-    //           name="ArriveDate"
-    //           value={ArriveDate}
+    //           id="ArrivalDate"
+    //           name="ArrivalDate"
+    //           value={ArrivalDate}
     //           onChange={(selectedDateTime) => {
-    //             setArriveDate(selectedDateTime);
+    //             setArrivalDate(selectedDateTime);
     //             setTrip({
     //               ...trip,
-    //               ArriveDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+    //               ArrivalDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
     //             });
     //           }}
     //           format="DD-MM-YYYY HH:mm"

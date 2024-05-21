@@ -5,7 +5,8 @@ import Driver from "../models/Driver.js"
 export const GetOneTrip = async (req, res) => {
     const {tid} = req.params
     try {
-        const results = await Trip.findBy('ID', tid)
+        // const results = await Trip.findBy('ID', tid)
+        const results = await Trip.getOne(tid)
         res.status(200).json({ results })
     } catch (error) {
         res.status(404).json({ error })

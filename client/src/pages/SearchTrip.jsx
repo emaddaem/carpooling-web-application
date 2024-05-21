@@ -20,7 +20,6 @@ import FormLabel from "@mui/material/FormLabel";
 import { CalendarCheck, Clock, Coins, HourglassHigh } from "phosphor-react";
 
 export const SearchTrip = () => {
-
   const { filters } = useContext(SearchFilterContext);
 
   const [trips, setTrips] = useState([]);
@@ -44,20 +43,34 @@ export const SearchTrip = () => {
 
   // Adding the new property 'Journey duration' to each trip object
   trips.forEach((trip) => {
-    const departDateTime = trip.departDateSeule + " " + trip.departTimeSeule;
-    const ArriveDateTime = trip.ArriveDateSeule + " " + trip.ArriveTimeSeule;
-    const departDateTimeParsed = parse(
-      departDateTime,
-      "dd-MM-yyyy HH:mm",
-      new Date()
-    );
-    const ArriveDateTimeParsed = parse(
-      ArriveDateTime,
+    const DepartureDateTime =
+      trip.DepartureDateSeule + " " + trip.DepartureTimeSeule;
+    const ArrivalDateTime = trip.ArrivalDateSeule + " " + trip.ArrivalTimeSeule;
+
+    // const DepartureDateTimeParsed = parse(
+    //   DepartureDateTime,
+    //   "yyyy-MM-dd HH:mm:ss",
+    //   new Date()
+    // );
+    // const ArrivalDateTimeParsed = parse(
+    //   ArrivalDateTime,
+    //   "yyyy-MM-dd HH:mm:ss",
+    //   new Date()
+    // );
+
+    const DepartureDateTimeParsed = parse(
+      DepartureDateTime,
       "dd-MM-yyyy HH:mm",
       new Date()
     );
 
-    const journeyDurationInMs = ArriveDateTimeParsed - departDateTimeParsed;
+    const ArrivalDateTimeParsed = parse(
+      ArrivalDateTime,
+      "dd-MM-yyyy HH:mm",
+      new Date()
+    );
+
+    const journeyDurationInMs = ArrivalDateTimeParsed - DepartureDateTimeParsed;
 
     const date = new Date(journeyDurationInMs);
 
@@ -76,11 +89,32 @@ export const SearchTrip = () => {
       // Sort by departure date (ascending)
       setTrips(
         [...trips].sort((a, b) => {
-          const departDateTimeA = a.departDateSeule + " " + a.departTimeSeule;
-          const departDateTimeB = b.departDateSeule + " " + b.departTimeSeule;
+          const DepartureDateTimeA =
+            a.DepartureDateSeule + " " + a.DepartureTimeSeule;
+          const DepartureDateTimeB =
+            b.DepartureDateSeule + " " + b.DepartureTimeSeule;
 
-          const timeA = parse(departDateTimeA, "dd-MM-yyyy HH:mm", new Date());
-          const timeB = parse(departDateTimeB, "dd-MM-yyyy HH:mm", new Date());
+          // const timeA = parse(
+          //   DepartureDateTimeA,
+          //   "yyyy-MM-dd HH:mm:ss",
+          //   new Date()
+          // );
+          // const timeB = parse(
+          //   DepartureDateTimeB,
+          //   "yyyy-MM-dd HH:mm:ss",
+          //   new Date()
+          // );
+
+          const timeA = parse(
+            DepartureDateTimeA,
+            "dd-MM-yyyy HH:mm",
+            new Date()
+          );
+          const timeB = parse(
+            DepartureDateTimeB,
+            "dd-MM-yyyy HH:mm",
+            new Date()
+          );
 
           return timeA - timeB; // Sort by difference in milliseconds
         })
@@ -95,6 +129,17 @@ export const SearchTrip = () => {
           const journeyDurationA = "01-01-1970 " + a.journeyDuration;
           const journeyDurationB = "01-01-1970 " + b.journeyDuration;
 
+          // const timeA = parse(
+          //   journeyDurationA,
+          //   "yyyy-MM-dd HH:mm:ss",
+          //   new Date()
+          // );
+          // const timeB = parse(
+          //   journeyDurationB,
+          //   "yyyy-MM-dd HH:mm:ss",
+          //   new Date()
+          // );
+
           const timeA = parse(journeyDurationA, "dd-MM-yyyy HH:mm", new Date());
           const timeB = parse(journeyDurationB, "dd-MM-yyyy HH:mm", new Date());
 
@@ -108,11 +153,11 @@ export const SearchTrip = () => {
   const filteredTrips = trips.filter((trip) => {
     return (
       // Check if trip matches departure, destination, date filters
-      (trip.CityDepart === filters.departure || !filters.departure) && // Match departure or no filter applied
-      (trip.CityArrive === filters.destination || !filters.destination) &&
-      (trip.departDateSeule === filters.date.format("DD-MM-YYYY") ||
+      (trip.DepartureCity === filters.departure || !filters.departure) && // Match departure or no filter applied
+      (trip.CityToArrive === filters.destination || !filters.destination) &&
+      (trip.DepartureDateSeule === filters.date.format("DD-MM-YYYY") ||
         !filters.date) &&
-      (trip.NomberOfPlace === Number(filters.passengers) ||
+      (trip.NumberOfPlaces === Number(filters.passengers) ||
         !Number(filters.passengers))
     );
   });
@@ -124,42 +169,6 @@ export const SearchTrip = () => {
   const tomorrowDate = dayjs(new Date(Date.now() + 24 * 60 * 60 * 1000)).format(
     "DD-MM-YYYY"
   );
-
-  const filteredTrips2 = [
-    {
-      TripId: 2,
-      CityDepart: "New York",
-      CityArrive: "Los Angeles",
-      departDateSeule: "01-06-2024",
-      departTimeSeule: "08:00",
-      ArriveDateSeule: "01-06-2024",
-      ArriveTimeSeule: "11:00",
-      NomberOfPlace: 2,
-      Price: 150,
-      FirstName: "John",
-      Sexe: "Homme",
-      Avatar: "",
-      journeyDuration: "06:00",
-    },
-  ];
-
-  const totalTrips2 = filteredTrips2.length;
-
-  // const trip = {
-  //   TripId: 12345,
-  //   CityDepart: "New York",
-  //   CityArrive: "Los Angeles",
-  //   departDateSeule: "2024-06-01",
-  //   departTimeSeule: "08:00",
-  //   ArriveDateSeule: "2024-06-01",
-  //   ArriveTimeSeule: "11:00",
-  //   NomberOfPlace: 2,
-  //   Price: 150.0,
-  //   FirstName: "John",
-  //   Sexe: "Homme",
-  //   Avatar: "https://example.com/avatar.jpg",
-  //   journeyDuration: "06:00",
-  // };
 
   return (
     <section className="search-trip-page">
@@ -286,9 +295,9 @@ export const SearchTrip = () => {
             </div>
 
             <div className="trip-list">
-              {totalTrips2 > 0 ? (
+              {totalTrips > 0 ? (
                 <ul className="trip-list__container">
-                  {filteredTrips2.map((trip) => (
+                  {filteredTrips.map((trip) => (
                     // Trip component
                     <TripCard data={trip} />
                   ))}

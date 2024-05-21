@@ -12,13 +12,13 @@ export const TripCard = (props) => {
   const {
     TripId,
     DriverId,
-    CityDepart,
-    CityArrive,
-    departDateSeule,
-    departTimeSeule,
-    ArriveDateSeule,
-    ArriveTimeSeule,
-    NomberOfPlace,
+    DepartureCity,
+    CityToArrive,
+    DepartureDateSeule,
+    DepartureTimeSeule,
+    ArrivalDateSeule,
+    ArrivalTimeSeule,
+    NumberOfPlaces,
     Price,
     // Description,
     // Status,
@@ -59,14 +59,14 @@ export const TripCard = (props) => {
             {/* <ul> */}
             <div className="trip-card-details-column-1">
               <ul className="trip-card-info">
-                <li className="trip-card-depart-date">{departTimeSeule}</li>
+                <li className="trip-card-depart-date">{DepartureTimeSeule}</li>
                 <li className="trip-card-journey_duration">
                   {journeyDuration_h}
                 </li>
                 <li className="trip-card-arrive-date">
-                  {ArriveDateSeule === departDateSeule
-                    ? ArriveTimeSeule
-                    : ArriveDateSeule + " : " + ArriveTimeSeule}
+                  {ArrivalDateSeule === DepartureDateSeule
+                    ? ArrivalTimeSeule
+                    : ArrivalDateSeule + " " + ArrivalTimeSeule}
                 </li>
               </ul>
 
@@ -75,17 +75,17 @@ export const TripCard = (props) => {
               </ul>
 
               <ul className="trip-card-info">
-                <li className="city-depart">{CityDepart}</li>
+                <li className="city-depart">{DepartureCity}</li>
                 <li></li>
-                <li className="city-arrive">{CityArrive}</li>
+                <li className="city-arrive">{CityToArrive}</li>
               </ul>
             </div>
 
             <ul className="trip-card-details-column-2">
               <li className="number-of-places">
-                {/* {NomberOfPlace}&nbsp;
+                {/* {NumberOfPlaces}&nbsp;
                 <Users size={22} /> */}
-                {NomberOfPlace} places disponibles
+                {NumberOfPlaces} places disponibles
               </li>
             </ul>
             {/* </ul> */}

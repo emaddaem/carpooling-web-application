@@ -54,7 +54,7 @@ export const VehicleAndPrice = ({ trip, handleChange }) => {
               <option value="">Selectionner un véhicule</option>
               {vehicles.map((vehicle) => (
                 <option key={vehicle.ID} value={vehicle.ID}>
-                  {vehicle.Marque + " " + vehicle.Modele}
+                  {vehicle.Brand + " " + vehicle.Model}
                 </option>
               ))}
             </select>
@@ -66,7 +66,7 @@ export const VehicleAndPrice = ({ trip, handleChange }) => {
 
       <div className="createTrip-form-row">
         <div className="createTrip-form-group">
-          <label className="createTrip-form-label" htmlFor="NomberOfPlace">
+          <label className="createTrip-form-label" htmlFor="NumberOfPlaces">
             <span style={{ display: "flex", alignItems: "center" }}>
               <UsersFour size={22} color="#2c38a7" /> &nbsp; Nombre de places :
             </span>
@@ -74,9 +74,9 @@ export const VehicleAndPrice = ({ trip, handleChange }) => {
           <input
             className="createTrip-form-control"
             type="number"
-            id="NomberOfPlace"
-            name="NomberOfPlace"
-            value={trip.NomberOfPlace}
+            id="NumberOfPlaces"
+            name="NumberOfPlaces"
+            value={trip.NumberOfPlaces}
             onChange={handleChange}
             // required
           />

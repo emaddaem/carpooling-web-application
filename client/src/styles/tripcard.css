@@ -11,7 +11,7 @@
 .trip-card-list__item {
   /* margin-bottom: 15px; */
   margin: 15px;
-  border-radius: 5px;
+  border-radius: 12px;
   background-color: #fff; /* White background for trip items */
   padding: 15px;
   display: flex; /* Allow horizontal layout of trip details */
@@ -124,7 +124,7 @@
 
 .trip-card-line {
   position: relative;
-  border: 1.5px solid #191d4d;
+  border: 1px solid #191d4d;
   margin: 0 26px;
 }
 .trip-card-line::before,

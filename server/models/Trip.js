@@ -59,11 +59,29 @@ const Trip = {
     },
     get: async () => {
         return new Promise(async(resolve, reject) => {
-            const query = ` SELECT DriverId, DepartureCity, CityToArrive, SUBSTRING_INDEX(DepartureDate, ' ', 1) as DepartureDateSeule,
-                            SUBSTRING_INDEX(DepartureDate, ' ', -1) as DepartureTimeSeule, SUBSTRING_INDEX(ArrivalDate, ' ', 1) as ArrivalDateSeule,
-                            SUBSTRING_INDEX(ArrivalDate, ' ', -1) as ArrivalTimeSeule, NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
+            const query = ` SELECT t.ID as TripId, DriverId, DepartureCity, CityToArrive, DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+            DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+            DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+            DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule, NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
                             LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON 
                             d.passengerId = p.ID JOIN Users u ON p.userId = u.ID`
+            pool.query(query, (error, result) => {
+                if(error) reject(error)
+                resolve(result)
+            })
+        })
+    },
+    getOne: async (TripId) => {
+        return new Promise(async(resolve, reject) => {
+            const query = ` SELECT t.DriverId, VehicleId, DepartureCity, CityToArrive, 
+                            DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+                            DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+                            DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+                            DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule,
+                            NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
+                            LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate, v.Brand, Model, Color FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Vehicles v ON v.ID = t.VehicleId JOIN Passengers p ON 
+                            d.passengerId = p.ID JOIN Users u ON p.userId = u.ID
+                            WHERE t.ID = ` + TripId
             pool.query(query, (error, result) => {
                 if(error) reject(error)
                 resolve(result)

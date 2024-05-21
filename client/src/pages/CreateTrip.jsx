@@ -54,15 +54,15 @@ export const CreateTrip = () => {
   //   getDriverId();
   // }, []);
 
-  const [DepartDate, setDepartDate] = useState(dayjs(new Date()));
-  const [ArriveDate, setArriveDate] = useState(dayjs(new Date()));
+  const [DepartureDate, setDepartureDate] = useState(dayjs(new Date()));
+  const [ArrivalDate, setArrivalDate] = useState(dayjs(new Date()));
 
   const [trip, setTrip] = useState({
-    CityDepart: "",
-    CityArrive: "",
-    DepartDate: DepartDate.format("DD-MM-YYYY HH:mm"),
-    ArriveDate: ArriveDate.format("DD-MM-YYYY HH:mm"),
-    NomberOfPlace: 0,
+    DepartureCity: "",
+    CityToArrive: "",
+    DepartureDate: DepartureDate.format("DD-MM-YYYY HH:mm"),
+    ArrivalDate: ArrivalDate.format("DD-MM-YYYY HH:mm"),
+    NumberOfPlaces: 0,
     Price: 0,
     Description: "",
     Status: "En attente",
@@ -151,10 +151,10 @@ export const CreateTrip = () => {
           <CitiesAndTimes
             trip={trip}
             handleChange={handleChange}
-            DepartDate={DepartDate}
-            ArriveDate={ArriveDate}
-            setDepartDate={setDepartDate}
-            setArriveDate={setArriveDate}
+            DepartureDate={DepartureDate}
+            ArrivalDate={ArrivalDate}
+            setDepartureDate={setDepartureDate}
+            setArrivalDate={setArrivalDate}
             setTrip={setTrip}
           />
         );
@@ -230,23 +230,23 @@ export const CreateTrip = () => {
                         <div className="trip-preview">
                           <div className="preview-item">
                             <label>Ville de départ :</label>
-                            <span>{trip.CityDepart}</span>
+                            <span>{trip.DepartureCity}</span>
                           </div>
                           <div className="preview-item">
                             <label>Ville d'arrivée :</label>
-                            <span>{trip.CityArrive}</span>
+                            <span>{trip.CityToArrive}</span>
                           </div>
                           <div className="preview-item">
                             <label>Date de départ :</label>
-                            <span>{trip.DepartDate}</span>
+                            <span>{trip.DepartureDate}</span>
                           </div>
                           <div className="preview-item">
                             <label>Date d'arrivée :</label>
-                            <span>{trip.ArriveDate}</span>
+                            <span>{trip.ArrivalDate}</span>
                           </div>
                           <div className="preview-item">
                             <label>Nombre de places :</label>
-                            <span>{trip.NomberOfPlace}</span>
+                            <span>{trip.NumberOfPlaces}</span>
                           </div>
                           <div className="preview-item">
                             <label>Prix :</label>

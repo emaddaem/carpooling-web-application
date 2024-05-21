@@ -112,12 +112,12 @@ export const BecomeDriver = () => {
   });
 
   const [vehicle, setVehicle] = useState({
-    marque: "",
-    modele: "",
+    brand: "",
+    model: "",
     type: "",
     color: "",
-    plaqueImmatriculation: "",
-    yearImmatriculation: "",
+    numberPlate: "",
+    YearOfRegistration: "",
     capacity: 5,
   });
 
@@ -297,19 +297,19 @@ export const BecomeDriver = () => {
                           <form>
                             <div class="form-row">
                               <div class="form-group">
-                                <label className="form-label" htmlFor="marque">
-                                  Marque :
+                                <label className="form-label" htmlFor="brand">
+                                  brand :
                                 </label>
                                 <select
                                   className="form-control"
-                                  id="marque"
-                                  name="marque"
-                                  value="{vehicle.marque}"
+                                  id="brand"
+                                  name="brand"
+                                  value="{vehicle.brand}"
                                   onChange="{handleVehicleChange}"
                                   required
                                 >
                                   <option value="">
-                                    Sélectionnez une marque
+                                    Sélectionnez une brand
                                   </option>
                                   <option value="Bmw">Bmw</option>
                                   <option value="Audi">Audi</option>
@@ -317,14 +317,14 @@ export const BecomeDriver = () => {
                               </div>
 
                               <div class="form-group">
-                                <label className="form-label" htmlFor="modele">
+                                <label className="form-label" htmlFor="model">
                                   Modèle :
                                 </label>
                                 <select
                                   className="form-control"
-                                  id="modele"
-                                  name="modele"
-                                  value="{vehicle.modele}"
+                                  id="model"
+                                  name="model"
+                                  value="{vehicle.model}"
                                   onChange="{handleVehicleChange}"
                                   required
                                 >
@@ -382,16 +382,16 @@ export const BecomeDriver = () => {
                               <div className="form-group">
                                 <label
                                   className="form-label"
-                                  htmlFor="plaqueImmatriculation"
+                                  htmlFor="numberPlate"
                                 >
                                   Plaque d'immatriculation :
                                 </label>
                                 <input
                                   type="text"
                                   className="form-control"
-                                  id="plaqueImmatriculation"
-                                  name="plaqueImmatriculation"
-                                  value="{vehicle.plaqueImmatriculation}"
+                                  id="numberPlate"
+                                  name="numberPlate"
+                                  value="{vehicle.numberPlate}"
                                   onChange="{handleVehicleChange}"
                                   required
                                 />
@@ -399,15 +399,15 @@ export const BecomeDriver = () => {
                               <div class="form-group">
                                 <label
                                   className="form-label"
-                                  htmlFor="yearImmatriculation"
+                                  htmlFor="YearOfRegistration"
                                 >
                                   Année d'immatriculation :
                                 </label>
                                 <select
                                   className="form-control"
-                                  id="yearImmatriculation"
-                                  name="yearImmatriculation"
-                                  value="{vehicle.yearImmatriculation}"
+                                  id="YearOfRegistration"
+                                  name="YearOfRegistration"
+                                  value="{vehicle.YearOfRegistration}"
                                   onChange="{handleVehicleChange}"
                                   required
                                 >

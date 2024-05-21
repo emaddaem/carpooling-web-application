@@ -31,7 +31,7 @@ function App() {
 
             <Route path="/become-driver" element={<BecomeDriver />} />
 
-            <Route path="/trip/:id" element={<Trip />} />
+            <Route path="/trip/:TripId" element={<Trip />} />
 
             <Route path="/test" element={<Test />} />
           </Routes>

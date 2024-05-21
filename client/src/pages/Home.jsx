@@ -94,7 +94,7 @@ export const Home = () => {
           <ul className="testimonials-list">
             <li className="testimonial-item">
               <p className="testimonial-text">
-                ”Depuis que j’ai commencé à utiliser Pip pip Yalah il y a 4 ans
+                ”Depuis que j’ai commencé à utiliser PartageRoute il y a 4 ans
                 et demi, je suis très satisfait. PartageRoute m’a permis de
                 réaliser des économies importantes sur mes déplacements chaque
                 weekend tout en profitant d’une ambiance conviviale.”

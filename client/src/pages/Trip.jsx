@@ -1,35 +1,62 @@
 import "../styles/Trip.css";
-import React from "react";
-import default_male_avatar from "../assets/images/default-male-avatar.png";
+import React, { useEffect, useState } from "react";
 import car from "../assets/images/car.png";
 import { Star } from "phosphor-react";
 import { useParams } from "react-router-dom";
 import { format } from "date-fns";
+import axios from "axios";
+import default_male_avatar from "../assets/images/default-male-avatar.png";
+import default_female_avatar from "../assets/images/default-female-avatar.png";
 
 export const Trip = () => {
   const { TripId } = useParams();
 
-  const TripData = {
+  const [TripData, setTripData] = useState({});
+
+  // Fetch trip data based on the tripId
+  useEffect(() => {
+    // Replace with your data fetching logic
+    const fetchTripData = async () => {
+      try {
+        const response = await axios.get(
+          `http://localhost:5001/trip/get/${TripId}`
+        );
+
+        setTripData(response.data.results[0]);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchTripData();
+  }, [TripId]);
+
+  // console.log(TripData.DepartureTimeSeule);
+  // console.log(TripData.DriverId);
+
+  /*const TripData = {
     TripId: 2,
-    CityDepart: "New York",
-    CityArrive: "Los Angeles",
-    departDateSeule: "01-06-2024",
-    departTimeSeule: "08:00",
-    ArriveDateSeule: "01-06-2024",
-    ArriveTimeSeule: "11:00",
-    NomberOfPlace: 2,
+    DepartureCity: "New York",
+    CityToArrive: "Los Angeles",
+    DepartureDateSeule: "01-06-2024",
+    DepartureTimeSeule: "08:00",
+    ArrivalDateSeule: "01-06-2024",
+    ArrivalTimeSeule: "11:00",
+    NumberOfPlaces: 2,
     Price: 150.0,
     FirstName: "John",
     Sexe: "Homme",
     Avatar: "",
     journeyDuration: "06:00",
-  };
+  };*/
 
   // we add "0 " to be considered as valid date
-  const journeyDuration_h = `${format(
-    "0 " + TripData.journeyDuration,
-    "HH"
-  ).replace(/^0+/g, "")}h${format("0 " + TripData.journeyDuration, "mm")}`;
+  // const journeyDuration_h = `${format(
+  //   "0 " + TripData.journeyDuration,
+  //   "HH"
+  // ).replace(/^0+/g, "")}h${format("0 " + TripData.journeyDuration, "mm")}`;
+
+  const journeyDuration_h = "12h12";
 
   return (
     <div className="trip-container">
@@ -40,12 +67,12 @@ export const Trip = () => {
       <section className="trip-main">
         <div className="trip-journey">
           <ul className="trip-info">
-            <li className="trip-depart-date">{TripData.departTimeSeule}</li>
+            <li className="trip-depart-date">{TripData.DepartureTimeSeule}</li>
             <li className="trip-journey_duration">{journeyDuration_h}</li>
             <li className="trip-arrive-date">
-              {TripData.ArriveDateSeule === TripData.departDateSeule
-                ? TripData.ArriveTimeSeule
-                : TripData.ArriveDateSeule + " " + TripData.ArriveTimeSeule}
+              {TripData.ArrivalDateSeule === TripData.DepartureDateSeule
+                ? TripData.ArrivalTimeSeule
+                : TripData.ArrivalDateSeule + " " + TripData.ArrivalTimeSeule}
             </li>
           </ul>
 
@@ -54,9 +81,9 @@ export const Trip = () => {
           </ul>
 
           <ul className="trip-info">
-            <li className="trip-city-depart">{TripData.CityDepart}</li>
+            <li className="trip-city-depart">{TripData.DepartureCity}</li>
             <li></li>
-            <li className="trip-city-arrive">{TripData.CityArrive}</li>
+            <li className="trip-city-arrive">{TripData.CityToArrive}</li>
           </ul>
         </div>
 
@@ -67,13 +94,19 @@ export const Trip = () => {
 
         <div className="trip-driver-info">
           <img
-            src={default_male_avatar}
-            alt="Driver Profile"
+            src={
+              TripData.Avatar
+                ? TripData.Avatar
+                : TripData.Sexe === "Femme"
+                ? default_female_avatar
+                : default_male_avatar
+            }
+            alt="Conducteur"
             className="trip-driver-profile-img"
           />
 
           <div className="trip-details">
-            <h2>Samir</h2>
+            <h2>{TripData.FirstName}</h2>
             <p className="trip-driver-rate">
               <Star size={18} color="gold" />
               &nbsp;5,0
@@ -104,28 +137,24 @@ export const Trip = () => {
           {/* <div style={{ display: "flex", alignItems: "center" }}> */}
           <h3>
             <img src={car} alt="car" className="trip-driver-profile-img" />
-            DACIA SANDERO
+            {TripData.Brand + " " + TripData.Model}
           </h3>
           &nbsp;
-          {/* <p>DACIA SANDERO</p> */}
-          {/* </div> */}
           <div style={{ display: "flex", alignItems: "center" }}>
             <h4>Couleur du véhicule :</h4>
             &nbsp;
-            <p>Vert foncé</p>
+            <p>{TripData.Color}</p>
           </div>
         </div>
 
         <div className="trip-description">
           <h3>A propos :</h3>
           <p>
+            {TripData.Description}
+            <br />
             Votre réservation sera confirmée lorsque le conducteur acceptera
             votre demande Max. 2 à l'arrièreVotre réservation sera confirmée
             lorsque le conducteur acceptera votre demande Max. 2 à
-            l'arrièreVotre réservation sera confirmée lorsque le conducteur
-            acceptera votre demande Max. 2 à l'arrière Votre réservation sera
-            confirmée lorsque le conducteur acceptera votre demande Max. 2 à
-            l'arrière
           </p>
         </div>
 
@@ -143,5 +172,6 @@ export const Trip = () => {
         <p>BlaBlaCar, 2024 ©</p> */}
       </section>
     </div>
+    // <div>tett</div>
   );
 };
