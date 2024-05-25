@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
-// import { Alert } from "@mui/material";
+import { Alert } from "@mui/material";
 // import CheckIcon from "@mui/icons-material/Check";
 
 export const Login = () => {
@@ -20,7 +20,7 @@ export const Login = () => {
     event.preventDefault();
 
     try {
-      const result = await axios.post("http://localhost:5001/passenger/login", {
+      const result = await axios.post("http://localhost:5001/user/login", {
         email,
         password,
       });
@@ -45,7 +45,7 @@ export const Login = () => {
         </Alert>
       } */}
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1 className="login-title">Connexion</h1>
+        <h1 className="login-title">Se connecter</h1>
         <label htmlFor="email" className="login-label">
           Email
         </label>
@@ -73,10 +73,17 @@ export const Login = () => {
         <button type="submit" className="login-button">
           Se connecter
         </button>
+
         <a href="#" className="login-forgot-password">
           Mot de passe oublié ?
         </a>
-        {error && <p className="login-error">{error}</p>}{" "}
+        {/* {error && <p className="login-error">{error}</p>} */}
+
+        {error && (
+          <Alert className="signup-error" severity="error">
+            {error}
+          </Alert>
+        )}
       </form>
     </div>
   );

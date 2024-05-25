@@ -70,6 +70,6 @@
 .signup-error {
   /*color: #ff5349; /* Orange color for error message (matches button) */
   /* font-weight: bold; */
-  margin: 20px 0; /* Add some margin above and below the error message */
+  margin: 5px 0; /* Add some margin above and below the error message */
   /*text-align: center; /* Center align the error message */
 }

@@ -13,7 +13,7 @@ import { useCookies } from "react-cookie";
 import { Alert, Grid, Typography } from "@mui/material";
 import { MultiSelectAll } from "../components/MultiSelectAll";
 import { DownloadSimple, Stack } from "phosphor-react";
-// import { LoadingPage } from "../components/LoadingPage";
+import { LoadingPage } from "../components/LoadingPage";
 
 export const BecomeDriver = () => {
   const navigate = useNavigate();
@@ -21,33 +21,33 @@ export const BecomeDriver = () => {
   const [error, setError] = useState(null); // Add state for error message
 
   // const [DriverId, setDriverId] = useState();
-  // const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // useEffect(() => {
-  //   const getDriverId = async () => {
-  //     try {
-  //       const response = await axios.get("http://localhost:5001/driver/getId", {
-  //         headers: { authorization: `Bearer ${cookies.access_token}` },
-  //       });
+  useEffect(() => {
+    const getDriverId = async () => {
+      try {
+        const response = await axios.get("http://localhost:5001/driver/getId", {
+          headers: { authorization: `Bearer ${cookies.access_token}` },
+        });
 
-  //       response.data !== null && navigate("/create-trip");
+        // response.data !== null && navigate("/create-trip");
 
-  //       // setDriverId(response.data);
+        // setDriverId(response.data);
 
-  //       // setTimeout(() => {
-  //       //   setIsLoading(false);
-  //       //   response.data !== null && navigate("/create-trip");
-  //       // }, 300);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //     // finally {
-  //     //   setIsLoading(false); // Move state update outside the try-catch block
-  //     // }
-  //   };
+        setTimeout(() => {
+          setIsLoading(false);
+          response.data !== null && navigate("/create-trip");
+        }, 300);
+      } catch (error) {
+        console.error(error);
+      }
+      // finally {
+      //   setIsLoading(false); // Move state update outside the try-catch block
+      // }
+    };
 
-  //   getDriverId();
-  // }, []);
+    getDriverId();
+  }, []);
 
   const steps = ["Etape 1", "Etape 2", "Etape 3"];
 
@@ -126,7 +126,7 @@ export const BecomeDriver = () => {
     setVehicle({ ...vehicle, [name]: value });
   };
 
-  console.log(vehicle);
+  // console.log(vehicle);
 
   const handleBecomeDriver = async () => {
     try {
@@ -186,10 +186,10 @@ export const BecomeDriver = () => {
   };
 
   return (
-    // <>
-    //   {isLoading ? (
-    //     <LoadingPage />
-    //   ) : (
+    <>
+      {isLoading ? (
+        <LoadingPage />
+      ) : (
     //     <>
     //     {
     //     DriverId !== null ?
@@ -588,7 +588,7 @@ export const BecomeDriver = () => {
     </div>
     //     }
     //     </>
-    //   )}
-    // </>
+      )}
+    </>
   );
 };

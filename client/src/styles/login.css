@@ -53,8 +53,9 @@
 }
 
 .login-forgot-password {
+  font-size: 14px;
   text-align: center;
-  margin-top: 14px;
+  margin: 10px 0;
   color: #4f80e2; /* Blue-green text color */
 }
 

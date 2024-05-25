@@ -72,7 +72,8 @@ export const Trip = () => {
             <li className="trip-arrive-date">
               {TripData.ArrivalDateSeule === TripData.DepartureDateSeule
                 ? TripData.ArrivalTimeSeule
-                : TripData.ArrivalDateSeule + " " + TripData.ArrivalTimeSeule}
+                // : TripData.ArrivalDateSeule + " " + TripData.ArrivalTimeSeule}
+                : TripData.ArrivalTimeSeule+ " (" + TripData.ArrivalDateSeule + ")" }
             </li>
           </ul>
 

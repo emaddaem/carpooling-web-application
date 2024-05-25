@@ -22,9 +22,9 @@ export const GetDriverVehicles = async (req, res) => {
 
 export const AddVehicle = async (req, res) => {
     const vehicle = req.body
-    const uid = req.user
     try {
-        const did = await General.getDriverID(uid)
+        const pid = req.passenger
+        const did = await General.getDriverIDfromPassengerID(pid)
         vehicle.DriverId = did
         if (!vehicle.Marque || !vehicle.Modele || !vehicle.Type || !vehicle.Color || !vehicle.PlaqueImmatriculation || !vehicle.YearImmatriculation || !vehicle.Capacity) {
             throw "Missing all fields!";

@@ -46,12 +46,25 @@ const General = {
             })
         })
     },
+    getDriverIDfromPassengerID: async (pid) => {
+        return new Promise((resolve, reject) => {
+            const query = 'SELECT d.ID AS did FROM Passengers p, Drivers d WHERE p.ID = d.PassengerId AND p.ID = ?';
+            pool.query(query, [pid], (error, results) => {
+                if (error) {
+                    reject(error);
+                } else if (results.length === 0 || !results[0].did) {
+                    resolve(null);
+                } else {
+                    resolve(results[0].did);
+                }
+            });
+        });
+    },
     getVehicleID: async (did) => {
         return new Promise(async (resolve, reject) => {
             const query = 'SELECT V.ID as vid FROM Vehicles V JOIN Drivers D ON V.DriverId = D.ID AND D.ID = ?'
             pool.query(query, [did], (error, results) => {
                 if (error) reject(error)
-                console.log(results[0].vid)
                 resolve(results[0].vid)
             })
         })

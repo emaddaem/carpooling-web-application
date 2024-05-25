@@ -27,32 +27,32 @@ export const CreateTrip = () => {
   const [error, setError] = useState(null); // Add state for error message
   const navigate = useNavigate();
 
-  // const [isLoading, setIsLoading] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  // const [isLoading, setIsLoading] = useState(false);
   // const [DriverId, setDriverId] = useState();
   // const [isLoading, setIsLoading] = useState(false);
-  // const [DriverId, setDriverId] = useState(null);
+  const [DriverId, setDriverId] = useState(null);
 
-  // useEffect(() => {
-  //   const getDriverId = async () => {
-  //     try {
-  //       const response = await axios.get("http://localhost:5001/driver/getId", {
-  //         headers: { authorization: `Bearer ${cookies.access_token}` },
-  //       });
+  useEffect(() => {
+    const getDriverId = async () => {
+      try {
+        const response = await axios.get("http://localhost:5001/driver/getId", {
+          headers: { authorization: `Bearer ${cookies.access_token}` },
+        });
 
-  //       // setDriverId(response.data);
+        // setDriverId(response.data);
 
-  //       setTimeout(() => {
-  //         response.data == null && navigate("/become-driver");
-  //         setIsLoading(false); // Set loading to false after data is fetched
-  //       }, 300);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
+        setTimeout(() => {
+          response.data == null && navigate("/become-driver");
+          setIsLoading(false); // Set loading to false after data is fetched
+        }, 300);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-  //   getDriverId();
-  // }, []);
+    getDriverId();
+  }, []);
 
   const [DepartureDate, setDepartureDate] = useState(dayjs(new Date()));
   const [ArrivalDate, setArrivalDate] = useState(dayjs(new Date()));

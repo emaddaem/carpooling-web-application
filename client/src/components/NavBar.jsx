@@ -3,7 +3,13 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import logo from "../assets/images/logo.png";
-import { MagnifyingGlass, NotePencil, SignIn, User } from "phosphor-react";
+import {
+  MagnifyingGlass,
+  NotePencil,
+  SignIn,
+  SignOut,
+  User,
+} from "phosphor-react";
 
 export const NavBar = () => {
   const [cookies, setCookies] = useCookies(["access_token"]);
@@ -69,7 +75,8 @@ export const NavBar = () => {
                 className="nav-link"
                 style={{ cursor: "pointer" }}
               >
-                Se déconnecter
+                {/* Se déconnecter */}
+                <SignOut size={28} color="#3f53f2" />
               </span>
             </li>
           </>

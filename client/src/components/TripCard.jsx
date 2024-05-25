@@ -66,7 +66,8 @@ export const TripCard = (props) => {
                 <li className="trip-card-arrive-date">
                   {ArrivalDateSeule === DepartureDateSeule
                     ? ArrivalTimeSeule
-                    : ArrivalDateSeule + " " + ArrivalTimeSeule}
+                    // : ArrivalDateSeule + " " + ArrivalTimeSeule}
+                    : ArrivalTimeSeule+ " (" + ArrivalDateSeule + ")" }
                 </li>
               </ul>
 

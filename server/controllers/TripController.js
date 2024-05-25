@@ -24,16 +24,15 @@ export const GetTrips = async (req, res) => {
 
 export const AddTrip = async (req, res) => {
     const trip = req.body
-    const uid = req.user
+    const pid = req.passenger
     try {
         if (!trip.CityDepart || !trip.CityArrive || !trip.DepartDate || !trip.ArriveDate || !trip.NomberOfPlace || !trip.Price || !trip.Description || !trip.Status || !trip.VehicleId) {
             throw "Missing all fields!"
         }
         let did
-        const pid = await General.getPassengerID(uid)
         const isdriver = await Driver.countBy('PassengerId', pid)
         if(isdriver > 0) {
-            did = await General.getDriverID(uid)
+            did = await General.getDriverIDfromPassengerID(pid)
         }else {
             did = await Driver.create(pid)
         }

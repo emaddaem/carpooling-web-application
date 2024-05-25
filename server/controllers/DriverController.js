@@ -3,21 +3,12 @@ import General from "../fcts/General.js"
 
 
 export const getDriverId = async (req, res) => {
-    const uid = req.user
+    const pid = req.passenger
     try {
-        const pid = await General.getPassengerID(uid)
-        if (pid) {
-        let did
-        const isdriver = await Driver.countBy('PassengerId', pid)
-        if(isdriver > 0) {
-            did = await General.getDriverID(uid)
-        }
-        if (did && did !== null) {
-            res.status(200).json(did)
-        } else {
-            res.status(200).json(null)
-        }
-        } else throw "Inknown Passenger!!"
+        const did = await General.getDriverIDfromPassengerID(pid)
+        if(did && did !== null) {
+            res.status(200).json(did);
+        } else res.status(200).json(null);
     } catch (error) {
         console.error(error)
         res.status(500).json({ message: "Error retrieving driver ID" })
@@ -26,12 +17,11 @@ export const getDriverId = async (req, res) => {
 
 export const AddDriver = async (req, res) => {
     const driver = req.body
-    const uid = req.user
     try {
         if (!driver.Languages) {
             throw "Missing languages field !"
         }
-        const pid = await General.getPassengerID(uid)
+        const pid = req.passenger
         driver.PassengerId = pid
         const results = await Driver.add(driver)
         if(results.affectedRows === 1)

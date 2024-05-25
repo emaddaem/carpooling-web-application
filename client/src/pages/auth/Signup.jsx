@@ -7,6 +7,20 @@ import CheckIcon from "@mui/icons-material/Check";
 import Stack from "@mui/material/Stack";
 
 export const Signup = () => {
+  const nationalities = [
+    "Marocain",
+    "Français",
+    "Américain",
+    "Chinois",
+    "Indien",
+    "Brésilien",
+    "Russe",
+    "Japonais",
+    "Allemand",
+    "Nigérian",
+    "Mexicain",
+  ];
+
   const [passenger, setPassenger] = useState({
     FirstName: "",
     LastName: "",
@@ -31,7 +45,7 @@ export const Signup = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.post("http://localhost:5001/passenger/signup", passenger);
+      await axios.post("http://localhost:5001/user/signup", passenger);
 
       // alert("Votre compte a été créé. Connectez vous !");
 
@@ -187,17 +201,34 @@ export const Signup = () => {
             <option value="Femme">Femme</option>
           </select>
         </div>
+
         <div className="signup-form-group">
           <label htmlFor="nationality">Nationalité</label>
-          <input
+          {/* <input
             type="text"
             id="nationality"
             name="Nationality"
             value={passenger.Nationality}
             onChange={handleChange}
             required
-          />
+          /> */}
+
+          <select
+            id="nationality"
+            name="Nationality"
+            value={passenger.Nationality}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Selectionner votre nationalité</option>
+            {nationalities.map((nationality) => (
+              <option key={nationality} value={nationality}>
+                {nationality}
+              </option>
+            ))}
+          </select>
         </div>
+
         <div className="signup-form-group">
           <label htmlFor="dateOfBirth">Date de naissance</label>
           <input
