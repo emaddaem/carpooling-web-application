@@ -114,6 +114,17 @@ const General = {
             })
         })
     },
+    // update: async (tablename, column, value, id) => {
+    //     return new Promise((resolve, reject) => {
+    //         const query = 'UPDATE ' + tablename + ' SET ' + column + ' = ? WHERE ID = ?';
+    //         pool.query(query, [value, id], (error, results) => {
+    //             if (error) {
+    //                 return reject(error);
+    //             }
+    //             resolve(results);
+    //         });
+    //     });
+    // },
     delete: async (tablename, id) => {
         return new Promise(async (resolve, reject) => {
             const query = 'DELETE FROM ' + tablename + ' WHERE ID = ?'

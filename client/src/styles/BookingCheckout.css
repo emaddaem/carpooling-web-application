@@ -1,0 +1,73 @@
+.booking-checkout-container {
+  max-width: 600px;
+  margin: 0 auto;
+  /* background-color: #fff; */
+  padding: 20px;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+}
+
+.booking-checkout-container h1 {
+  font-size: 30px;
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.booking-checkout-container .reservation-details {
+  font-size: 18px;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.booking-checkout-container .date-time h3 {
+  color: #00436e;
+}
+
+.booking-checkout-container .date-time p,
+.price-summary p {
+  margin: 5px 0;
+}
+
+.booking-checkout-container .location {
+  font-weight: bold;
+}
+
+.booking-checkout-container hr {
+  border: 1px solid #ddd;
+  margin: 20px 0;
+}
+
+.booking-checkout-container .price-summary h3 {
+  color: #00436e;
+  margin-bottom: 10px;
+}
+
+.booking-checkout-container .price {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #00436e;
+  text-align: right;
+}
+
+.booking-checkout-container .adjust-passengers-number {
+  text-align: center;
+}
+
+.booking-checkout-container .continue-button {
+  text-align: center;
+}
+
+.booking-checkout-container .continue-button button {
+  background-color: #7d9dfc;
+  letter-spacing: 1.5px;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1em;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.booking-checkout-container .continue-button button:hover {
+  background-color: #5e79f6;
+}

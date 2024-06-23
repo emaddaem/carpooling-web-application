@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import logo from "../assets/images/logo.png";
 import {
+  HardDrives,
+  ListBullets,
   MagnifyingGlass,
   NotePencil,
   SignIn,
@@ -59,6 +61,20 @@ export const NavBar = () => {
               <Link to="/create-trip" className="nav-link">
                 <NotePencil size={22} color="#3f53f2" />
                 &nbsp;Créer un trajet
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link to="/my-bookings" className="nav-link">
+                <ListBullets size={22} color="#3f53f2" />
+                &nbsp;Mes réservations
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link to="/my-trips" className="nav-link">
+                <HardDrives size={22} color="#3f53f2" />
+                &nbsp;Mes trajets
               </Link>
             </li>
 

@@ -15,6 +15,7 @@ import VehicleRoutes from './routes/Vehicle.js';
 import TripRoutes from './routes/Trip.js';
 import DriverRoutes from './routes/Driver.js';
 import BookingRoutes from './routes/Booking.js';
+import ReviewRoutes from './routes/Review.js';
 
 /* Envirenement variables */
 dotenv.config();
@@ -41,6 +42,7 @@ app.use('/vehicle', VehicleRoutes);
 app.use('/trip', TripRoutes);
 app.use('/driver', DriverRoutes);
 app.use('/booking', BookingRoutes);
+app.use('/review', ReviewRoutes);
 
 /* Mongoose setup */
 const Port = process.env.PORT || 9000;

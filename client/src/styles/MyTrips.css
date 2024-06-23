@@ -1,0 +1,152 @@
+.my-trips-container {
+  /* padding: 20px; */
+  min-height: 100vh;
+  margin: 20px auto;
+}
+
+.my-trips-container .ongoingTrips,
+.completedTrips {
+  min-height: 200px;
+  width: 800px;
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.my-trips-container .section-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.my-trips-container .trips-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.my-trips-container .trip-item {
+  /* margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #f9f9f9; */
+
+  background-color: #edf5ff;
+  margin-bottom: 10px;
+  /* padding: 15px; */
+  padding: 15px 25px;
+  border-radius: 5px;
+  /* display: flex;
+  flex-direction: column; */
+}
+
+.my-trips-container .trip-actions {
+  margin-top: 10px;
+}
+
+.my-trips-container .action-button {
+  margin-right: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #7d9dfc;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.my-trips-container .action-button:hover {
+  background-color: #5e79f6;
+}
+
+.my-trips-container .cancel-button {
+  background-color: #ff5252;
+}
+
+.my-trips-container .cancel-button:hover {
+  background-color: #ff1744;
+}
+
+.my-trips-container .update-button {
+  background-color: #4caf50;
+}
+
+.my-trips-container .update-button:hover {
+  background-color: #45a049;
+}
+
+.my-trips-container .terminated-button {
+  background-color: #faaf00;
+}
+
+.my-trips-container .terminated-button:hover {
+  background-color: #eda600;
+}
+
+.my-trips-container .no-trips {
+  color: #757575;
+  font-style: italic;
+}
+
+.my-trips-container .booking-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Round the driver photo */
+  margin-right: 5px; /* Add some spacing between photo and name */
+}
+
+.my-trips-container .bookings-list-container {
+  padding: 20px 0;
+}
+
+.my-trips-container .bookings-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.my-trips-container .booking-item {
+  background-color: #e0f7fa;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 5px;
+  /* display: flex;
+  flex-direction: column; */
+}
+
+.my-trips-container .booking-detail {
+  margin: 5px 0;
+  color: #00796b;
+}
+
+.my-trips-container .no-bookings {
+  color: #757575;
+  font-style: italic;
+}
+
+.confirm-button,
+.reject-button {
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: 10px;
+}
+
+.confirm-button {
+  background-color: #28a745;
+}
+
+.confirm-button:hover {
+  background-color: #218838;
+}
+
+.reject-button {
+  background-color: #dc3545;
+}
+
+.reject-button:hover {
+  background-color: #c82333;
+}

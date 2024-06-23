@@ -1,0 +1,53 @@
+/* .vehicle-info-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+} */
+
+.vehicle-info-container h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.vehicle-info-container .add-vehicle-button {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.vehicle-info-container .add-vehicle-button:hover {
+  background-color: #0056b3;
+}
+
+.vehicle-info-container .vehicles-list {
+  list-style: none;
+  padding: 0;
+}
+
+.vehicle-info-container .vehicle-item {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.vehicle-info-container .vehicle-details h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #007bff;
+}
+
+.vehicle-info-container .vehicle-details p {
+  margin: 5px 0;
+  color: #555;
+}

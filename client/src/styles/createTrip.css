@@ -128,7 +128,6 @@ input {
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 14px;
-  /* width: 100%; */
 }
 
 .createTrip-form-group .createTrip-form-label {
@@ -146,6 +145,25 @@ input {
   width: 100%;
   height: 200px; /* Adjust height as needed */
   resize: vertical; /* Allow vertical resizing */
+}
+
+.createTrip-form-group .add-new-vehicule {
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  /* background: none;  */
+  background-color: #ffffff;
+  /* color: inherit; */
+  /* border: none; */
+  border: 1px solid #cccccc;
+  /* padding: 0; */
+  /* font: inherit; */
+  cursor: pointer;
+}
+
+.createTrip-form-group .add-new-vehicule:hover {
+  background-color: #dfebff;
+  border: 1px solid #333;
 }
 
 .createTrip-multi-step-form .datetime-picker {

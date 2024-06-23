@@ -14,8 +14,8 @@ const createToken = (_id, _user) => {
 export const LogIn = async (req, res) => {
     const { email, password } = req.body
     try {
-        if (!email  || !password) throw ("Missing fields")
-        if (!validator.isEmail(email)) throw ('Email not valid')
+        if (!email  || !password) throw ("Veuillez remplir tous les champs obligatoires.")
+        if (!validator.isEmail(email)) throw ('Adresse email est invalide.')
         const userId = await User.login({ email, password })
         var token
         var isAdmin
@@ -39,9 +39,9 @@ export const LogIn = async (req, res) => {
 export const SignUp = async (req, res) => {
     const passenger = req.body
     try {
-        if (!passenger.FirstName || !passenger.LastName || !passenger.Email || !passenger.Password || !passenger.PhoneNumber || !passenger.Avatar || !passenger.CIN || !passenger.Sexe || !passenger.Nationality || !passenger.BirthOfDate) throw ("Missing fields!!")
-        if (!validator.isEmail(passenger.Email)) throw ("Email not valid !!")
-        if (!validator.isStrongPassword(passenger.Password)) throw ("Password not valid !!")
+        if (!passenger.FirstName || !passenger.LastName || !passenger.Email || !passenger.Password || !passenger.PhoneNumber || !passenger.CIN || !passenger.Sexe || !passenger.Nationality || !passenger.BirthOfDate) throw ("Veuillez remplir tous les champs obligatoires.")
+        if (!validator.isEmail(passenger.Email)) throw ("Adresse email invalide.")
+        if (!validator.isStrongPassword(passenger.Password)) throw ("Mot de passe invalide.")
         const exist = await User.countBy('Email', passenger.Email)
         if (exist === 0)  {
             const userId = await User.create(passenger)

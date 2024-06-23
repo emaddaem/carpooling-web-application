@@ -1,13 +1,19 @@
 import "../styles/tripcard.css";
 import default_male_avatar from "../assets/images/default-male-avatar.png";
 import default_female_avatar from "../assets/images/default-female-avatar.png";
-import { format } from "date-fns";
+import { format, parse } from "date-fns";
 
 import { Star } from "phosphor-react";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useCookies } from "react-cookie";
 
 export const TripCard = (props) => {
   const navigate = useNavigate();
+  const [totalReservedSeats, setTotalReservedSeats] = useState(0);
+  const [cookies, _] = useCookies(["access_token"]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const {
     TripId,
@@ -21,7 +27,7 @@ export const TripCard = (props) => {
     NumberOfPlaces,
     Price,
     // Description,
-    // Status,
+    Status,
     // PassengerId,
     // Languages,
     // UserId,
@@ -35,17 +41,83 @@ export const TripCard = (props) => {
     // Nationality,
     // BirthOfDate,
     journeyDuration,
+    DriverRating,
+    availableSeats,
   } = props.data;
 
-  const navigateToTripDetailsPage = () => {
-    navigate(`/trip/${TripId}`);
-  };
+  // console.log("miaw " + availableSeats)
+
+  // ---------------- ---------------- ---------------- ---------------- ----------------
+
+  const DepartureDateTime = DepartureDateSeule + " " + DepartureTimeSeule;
+  const ArrivalDateTime = ArrivalDateSeule + " " + ArrivalTimeSeule;
+
+  const DepartureDateTimeParsed = parse(
+    DepartureDateTime,
+    "dd-MM-yyyy HH:mm",
+    new Date()
+  );
+
+  const ArrivalDateTimeParsed = parse(
+    ArrivalDateTime,
+    "dd-MM-yyyy HH:mm",
+    new Date()
+  );
+
+  const journeyDurationInMs = ArrivalDateTimeParsed - DepartureDateTimeParsed;
+
+  const date = new Date(journeyDurationInMs);
+
+  const formattedTime = `${format(date, "HH").replace(/^0+/g, "") - 1}:${format(
+    date,
+    "mm"
+  )}`;
+
+  // trip["journeyDuration"] = formattedTime;
+  props.data.journeyDuration = formattedTime;
+
+  // ---------------- ---------------- ---------------- ---------------- ----------------
+
+  let journeyDuration_h;
 
   // we add "0 " to be considered as valid date
-  const journeyDuration_h = `${format("0 " + journeyDuration, "HH").replace(
-    /^0+/g,
-    ""
-  )}h${format("0 " + journeyDuration, "mm")}`;
+  if (journeyDuration != null) {
+    journeyDuration_h = `${format("0 " + journeyDuration, "HH").replace(
+      /^0+/g,
+      ""
+    )}h${format("0 " + journeyDuration, "mm")}`;
+  }
+
+  const navigateToTripDetailsPage = () => {
+    // navigate(`/trip/${TripId}`);
+    navigate(`/trip/${TripId}`, { state: { value: journeyDuration } });
+  };
+
+  // ---------------- ---------------- ---------------- ---------------- ----------------
+
+  // useEffect(() => {
+  //   const fetchTotalReservedSeats = async () => {
+  //     try {
+  //       const response = await axios.get(
+  //         `http://localhost:5001/booking/total-reserved-seats/${TripId}`,
+  //         {
+  //           headers: { authorization: `Bearer ${cookies.access_token}` },
+  //         }
+  //       );
+
+  //       // const { totalReservedSeats_data } = response.data.totalSeats;
+  //       setTotalReservedSeats(response.data.totalSeats);
+  //     } catch (error) {
+  //       setError(error.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchTotalReservedSeats();
+  // }, [TripId]);
+
+  // const numberOfAvailablePlaces = NumberOfPlaces - totalReservedSeats;
 
   return (
     <button
@@ -66,8 +138,8 @@ export const TripCard = (props) => {
                 <li className="trip-card-arrive-date">
                   {ArrivalDateSeule === DepartureDateSeule
                     ? ArrivalTimeSeule
-                    // : ArrivalDateSeule + " " + ArrivalTimeSeule}
-                    : ArrivalTimeSeule+ " (" + ArrivalDateSeule + ")" }
+                    : // : ArrivalDateSeule + " " + ArrivalTimeSeule}
+                      ArrivalTimeSeule + " (" + ArrivalDateSeule + ")"}
                 </li>
               </ul>
 
@@ -86,7 +158,27 @@ export const TripCard = (props) => {
               <li className="number-of-places">
                 {/* {NumberOfPlaces}&nbsp;
                 <Users size={22} /> */}
-                {NumberOfPlaces} places disponibles
+
+                {/* {NumberOfPlaces +
+                  (NumberOfPlaces > 1
+                    ? " places disponibles"
+                    : " place disponible")} */}
+
+                {/* {availableSeats == 0
+                  ? "Complété"
+                  : availableSeats +
+                    (availableSeats > 1
+                      ? " places disponibles"
+                      : " place disponible")} */}
+
+                {Status === 1
+                  ? "Terminé"
+                  : availableSeats == 0
+                  ? "Complété"
+                  : availableSeats +
+                    (availableSeats > 1
+                      ? " places disponibles"
+                      : " place disponible")}
               </li>
             </ul>
             {/* </ul> */}
@@ -109,10 +201,13 @@ export const TripCard = (props) => {
 
                 <div className="driver-name">
                   <span>{FirstName}</span>
-                  <span className="driver-rate">
-                    <Star size={18} color="gold" />
-                    &nbsp;5,0
-                  </span>
+                  {DriverRating > 0 && (
+                    <span className="driver-rate">
+                      <Star size={18} color="gold" />
+                      {/* &nbsp;{DriverRating} */}
+                      &nbsp;{DriverRating}
+                    </span>
+                  )}
                 </div>
               </li>
             </ul>

@@ -45,7 +45,7 @@ export const CitiesAndTimes = ({
             name="DepartureCity"
             value={trip.DepartureCity}
             onChange={handleChange}
-            // required
+            required
           >
             <option value="">Selectionner une ville</option>
             {citites.map((city) => (
@@ -67,7 +67,7 @@ export const CitiesAndTimes = ({
             name="CityToArrive"
             value={trip.CityToArrive}
             onChange={handleChange}
-            // required
+            required
           >
             <option value="">Selectionner une ville</option>
             {citites.map((city) => (
@@ -106,7 +106,8 @@ export const CitiesAndTimes = ({
                   setDepartureDate(selectedDateTime);
                   setTrip({
                     ...trip,
-                    DepartureDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    // DepartureDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    DepartureDate: selectedDateTime.format("YYYY-MM-DD HH:mm"),
                   });
                 }}
                 format="DD-MM-YYYY HH:mm"
@@ -133,7 +134,8 @@ export const CitiesAndTimes = ({
                   setArrivalDate(selectedDateTime);
                   setTrip({
                     ...trip,
-                    ArrivalDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    // ArrivalDate: selectedDateTime.format("DD-MM-YYYY HH:mm"),
+                    ArrivalDate: selectedDateTime.format("YYYY-MM-DD HH:mm"),
                   });
                 }}
                 format="DD-MM-YYYY HH:mm"
@@ -152,7 +154,7 @@ export const CitiesAndTimes = ({
     //       name="DepartureCity"
     //       value={trip.DepartureCity}
     //       onChange={handleChange}
-    //       // required
+    //        required
     //     >
     //       <option value="">Selectionner une ville</option>
     //       {citites.map((city) => (
@@ -170,7 +172,7 @@ export const CitiesAndTimes = ({
     //       name="CityToArrive"
     //       value={trip.CityToArrive}
     //       onChange={handleChange}
-    //       // required
+    //        required
     //     >
     //       <option value="">Selectionner une ville</option>
     //       {citites.map((city) => (
@@ -189,7 +191,7 @@ export const CitiesAndTimes = ({
     //         name="DepartureDate"
     //         value={trip.DepartureDate}
     //         onChange={handleChange}
-    //         // required
+    //          required
     //       /> */}
     //     <LocalizationProvider dateAdapter={AdapterDayjs}>
     //       <DemoContainer components={["DateTimePicker"]}>
@@ -219,7 +221,7 @@ export const CitiesAndTimes = ({
     //         name="ArrivalDate"
     //         value={trip.ArrivalDate}
     //         onChange={handleChange}
-    //         // required
+    //          required
     //       /> */}
     //     <LocalizationProvider dateAdapter={AdapterDayjs}>
     //       <DemoContainer components={["DateTimePicker"]}>

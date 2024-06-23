@@ -66,6 +66,22 @@ const Passenger = {
     delete: async (pid) => {
         return General.delete('Passengers', pid)
     },
+    getPassengerInfo: async (pid) => {
+        return new Promise(async (resolve, reject) => {
+            const query = `
+            SELECT
+                u.FirstName, LastName, Email, PhoneNumber, Nationality, Avatar, Sexe, CIN, BirthOfDate, 
+                d.ID as DriverId, d.Languages
+            FROM Users u
+            JOIN Passengers p ON p.UserId = u.ID
+            LEFT JOIN Drivers d ON d.PassengerId = p.ID
+            WHERE p.ID = ?`
+            pool.query(query, [pid], (error, results) => {
+                if (error) reject(error)
+                resolve(results)
+            })
+        })
+    },
 }
 
 export default Passenger

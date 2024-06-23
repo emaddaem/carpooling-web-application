@@ -9,6 +9,7 @@ const bookingSchema =
             TripId INT NOT NULL,
             PassengerId INT NOT NULL,
             Status INT NOT NULL,
+            NumberOfPassengers INT NOT NULL,
             CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP() NOT NULL,
             CONSTRAINT fk_Trip_Booking FOREIGN KEY (TripId) REFERENCES Trips(ID),
             CONSTRAINT fk_Passenger_Booking FOREIGN KEY (PassengerId) REFERENCES Passengers(ID)
@@ -80,7 +81,17 @@ const Booking = {
     },
     delete: async(tid) => {
         return General.delete(tabName, tid)
-    }
+    },
+    Exist: async (tid, pid) => {
+        return new Promise(async (resolve, reject) => {
+            const query = 'SELECT ID, NumberOfPassengers FROM Bookings WHERE PassengerId = ? AND TripId = ?'
+            pool.query(query, [pid, tid], (error, results) => {
+                if (error) reject(error)
+                // resolve(results[0].ID)
+                resolve(results[0])
+            })
+    })
+    },
 }
 
 export default Booking

@@ -1,6 +1,11 @@
-import express from 'express'
+import express from "express";
+import { requireAuth } from "../middleware/authRequired.js";
+import { AddReview } from "../controllers/ReviewController.js";
 
-const router = express.Router()
+const router = express.Router();
 
+router.use(requireAuth);
 
-export default router
+router.post("/add", AddReview);
+
+export default router;

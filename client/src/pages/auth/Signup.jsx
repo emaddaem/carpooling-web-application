@@ -133,7 +133,7 @@ export const Signup = () => {
           />
         </div>
         <div className="signup-form-group">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Adresse email</label>
           <input
             type="email"
             id="email"
@@ -144,7 +144,7 @@ export const Signup = () => {
           />
         </div>
         <div className="signup-form-group">
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">Mot de passe</label>
           <input
             type="password"
             id="password"
@@ -165,7 +165,7 @@ export const Signup = () => {
             required
           />
         </div>
-        <div className="signup-form-group">
+        {/* <div className="signup-form-group">
           <label htmlFor="avatar">Photo de profile (Image URL)</label>
           <input
             type="text"
@@ -175,7 +175,7 @@ export const Signup = () => {
             onChange={handleChange}
             required
           />
-        </div>
+        </div> */}
         <div className="signup-form-group">
           <label htmlFor="cin">CIN</label>
           <input

@@ -75,6 +75,7 @@
 .trip-arrive-date {
   color: #191d4d;
   font-weight: bold;
+  font-size: 18px;
 }
 
 .trip-journey_duration {
@@ -84,7 +85,7 @@
 /* City information */
 .trip-city-depart,
 .trip-city-arrive {
-  font-size: 16px; /* Larger for emphasis */
+  font-size: 18px; /* Larger for emphasis */
 }
 
 .trip-city-depart::after {
@@ -200,4 +201,23 @@
 .trip-container .trip-footer ul li {
   display: inline;
   margin: 0 10px;
+}
+
+.trip-all-seats-reserved {
+  margin-bottom: 10px;
+}
+
+.trip-all-seats-reserved p {
+  color: #333;
+  font-size: 1.1rem;
+  background-color: #e4ffdd;
+  padding: 10px 20px;
+  border: 1px solid #0f9229f8;
+  border-radius: 5px;
+  /*box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);*/
+}
+
+.trip-main hr {
+  border: 1px solid #ddd;
+  margin: 20px 0;
 }

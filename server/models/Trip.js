@@ -57,36 +57,262 @@ const Trip = {
             })
         })
     },
+    // get: async () => {
+    //     return new Promise(async(resolve, reject) => {
+    //         const query = ` SELECT t.ID as TripId, DriverId, DepartureCity, CityToArrive, DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+    //         DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+    //         DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+    //         DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule, NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
+    //                         LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON 
+    //                         d.passengerId = p.ID JOIN Users u ON p.userId = u.ID`
+    //         pool.query(query, (error, result) => {
+    //             if(error) reject(error)
+    //             resolve(result)
+    //         })
+    //     })
+    // },
     get: async () => {
-        return new Promise(async(resolve, reject) => {
-            const query = ` SELECT t.ID as TripId, DriverId, DepartureCity, CityToArrive, DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
-            DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
-            DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
-            DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule, NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
-                            LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Passengers p ON 
-                            d.passengerId = p.ID JOIN Users u ON p.userId = u.ID`
+        return new Promise(async (resolve, reject) => {
+            const query = `SELECT 
+                              t.ID as TripId, 
+                              DriverId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+                              DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+                              DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+                              DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule, 
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID, 
+                              Languages, 
+                              u.ID,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate,
+                              IFNULL(AVG(r.Note), 0) AS DriverRating
+                           FROM 
+                              Trips t 
+                              JOIN Drivers d ON t.DriverId = d.ID 
+                              JOIN Passengers p ON d.PassengerId = p.ID 
+                              JOIN Users u ON p.UserId = u.ID
+                              LEFT JOIN Reviews r ON t.ID = r.TripId
+                              Where t.Status = 0
+                           GROUP BY 
+                              t.ID, 
+                              DriverId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DepartureDateSeule,
+                              DepartureTimeSeule,
+                              ArrivalDateSeule,
+                              ArrivalTimeSeule, 
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID, 
+                              Languages, 
+                              u.ID,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate`
             pool.query(query, (error, result) => {
-                if(error) reject(error)
-                resolve(result)
-            })
-        })
+                if (error) reject(error);
+                resolve(result);
+            });
+        });
     },
+    // getOne: async (TripId) => {
+    //     return new Promise(async(resolve, reject) => {
+    //         const query = ` SELECT t.ID as TripId, t.DriverId, VehicleId, DepartureCity, CityToArrive, 
+    //                         DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+    //                         DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+    //                         DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+    //                         DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule,
+    //                         NumberOfPlaces, Price, Description, Status, p.ID as PassengerId, Languages, u.ID,FirstName, 
+    //                         LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate, v.Brand, Model, Color FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Vehicles v ON v.ID = t.VehicleId JOIN Passengers p ON 
+    //                         d.passengerId = p.ID JOIN Users u ON p.userId = u.ID
+    //                         WHERE t.ID = ` + TripId
+    //         pool.query(query, (error, result) => {
+    //             if(error) reject(error)
+    //             resolve(result)
+    //         })
+    //     })
+    // },
     getOne: async (TripId) => {
-        return new Promise(async(resolve, reject) => {
-            const query = ` SELECT t.DriverId, VehicleId, DepartureCity, CityToArrive, 
-                            DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
-                            DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
-                            DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
-                            DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule,
-                            NumberOfPlaces, Price, Description, Status, p.ID, Languages, u.ID,FirstName, 
-                            LastName, Email, PhoneNumber, Sexe, Avatar, CIN, Nationality, BirthOfDate, v.Brand, Model, Color FROM Trips t JOIN Drivers d ON t.driverId = d.ID JOIN Vehicles v ON v.ID = t.VehicleId JOIN Passengers p ON 
-                            d.passengerId = p.ID JOIN Users u ON p.userId = u.ID
-                            WHERE t.ID = ` + TripId
-            pool.query(query, (error, result) => {
-                if(error) reject(error)
-                resolve(result)
-            })
-        })
+        return new Promise(async (resolve, reject) => {
+            const query = `SELECT 
+                              t.ID as TripId, 
+                              t.DriverId, 
+                              VehicleId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+                              DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+                              DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+                              DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule,
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID as PassengerId, 
+                              Languages, 
+                              u.ID as UserId,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate, 
+                              v.Brand, 
+                              v.Model, 
+                              v.Color,
+                              IFNULL(AVG(r.Note), 0) AS DriverRating
+                           FROM 
+                              Trips t 
+                              JOIN Drivers d ON t.DriverId = d.ID 
+                              JOIN Vehicles v ON v.ID = t.VehicleId 
+                              JOIN Passengers p ON d.PassengerId = p.ID 
+                              JOIN Users u ON p.UserId = u.ID
+                              LEFT JOIN Reviews r ON t.ID = r.TripId
+                           WHERE 
+                              t.ID = ?
+                           GROUP BY 
+                              t.ID, 
+                              t.DriverId, 
+                              VehicleId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DepartureDateSeule,
+                              DepartureTimeSeule,
+                              ArrivalDateSeule,
+                              ArrivalTimeSeule,
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID, 
+                              Languages, 
+                              u.ID,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate, 
+                              v.Brand, 
+                              v.Model, 
+                              v.Color`;
+    
+            pool.query(query, [TripId], (error, result) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result);
+                }
+            });
+        });
+    },
+    getDriverTrips: async (DriverId) => {
+        return new Promise(async (resolve, reject) => {
+            const query = `SELECT 
+                              t.ID as TripId, 
+                              t.DriverId, 
+                              VehicleId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DATE_FORMAT(DepartureDate, '%d-%m-%Y') AS DepartureDateSeule,
+                              DATE_FORMAT(DepartureDate, '%H:%i') AS DepartureTimeSeule,
+                              DATE_FORMAT(ArrivalDate, '%d-%m-%Y') AS ArrivalDateSeule,
+                              DATE_FORMAT(ArrivalDate, '%H:%i') AS ArrivalTimeSeule,
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID as PassengerId, 
+                              Languages, 
+                              u.ID as UserId,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate, 
+                              v.Brand, 
+                              v.Model, 
+                              v.Color,
+                              IFNULL(AVG(r.Note), 0) AS DriverRating
+                           FROM 
+                              Trips t 
+                              JOIN Drivers d ON t.DriverId = d.ID 
+                              JOIN Vehicles v ON v.ID = t.VehicleId 
+                              JOIN Passengers p ON d.PassengerId = p.ID 
+                              JOIN Users u ON p.UserId = u.ID
+                              LEFT JOIN Reviews r ON t.ID = r.TripId
+                           WHERE 
+                              d.ID = ?
+                           GROUP BY 
+                              t.ID, 
+                              t.DriverId, 
+                              VehicleId, 
+                              DepartureCity, 
+                              CityToArrive, 
+                              DepartureDateSeule,
+                              DepartureTimeSeule,
+                              ArrivalDateSeule,
+                              ArrivalTimeSeule,
+                              NumberOfPlaces, 
+                              Price, 
+                              Description, 
+                              Status, 
+                              p.ID, 
+                              Languages, 
+                              u.ID,
+                              FirstName, 
+                              LastName, 
+                              Email, 
+                              PhoneNumber, 
+                              Sexe, 
+                              Avatar, 
+                              CIN, 
+                              Nationality, 
+                              BirthOfDate, 
+                              v.Brand, 
+                              v.Model, 
+                              v.Color`;
+    
+            pool.query(query, [DriverId], (error, result) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result);
+                }
+            });
+        });
     },
     add: async (trip) => {
         return General.add(tabName, trip)

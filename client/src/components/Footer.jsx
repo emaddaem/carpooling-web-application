@@ -8,7 +8,7 @@ export const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <p>&copy; {year} Nom du site web</p>
+        <p>&copy; {year} PartageRoute</p>
         <ul className="footer-links">
           <li className="footer-item">
             <Link to="/a-propos" className="link">

@@ -1,0 +1,95 @@
+.bookings-container {
+  min-height: 100vh;
+  margin: 20px auto;
+}
+
+.pending-reservations,
+.confirmed-reservations {
+  min-height: 200px;
+  width: 800px;
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: #333333;
+}
+
+.bookings-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.booking-item {
+  background-color: #edf5ff;
+  margin-bottom: 10px;
+  /* padding: 15px; */
+  padding: 15px 25px;
+  border-radius: 5px;
+  /* display: flex;
+  flex-direction: column; */
+}
+
+.booking-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-detail {
+  display: flex;
+  align-items: center;
+  color: #333;
+}
+
+.no-bookings {
+  color: #757575;
+  font-style: italic;
+}
+
+.loading,
+.error {
+  color: #ff5722;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.cancel-button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background-color: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.cancel-button:hover {
+  background-color: #ff1744;
+}
+
+.submit-review-button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background-color: #faaf00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.submit-review-button:hover {
+  background-color: #eda600;
+}
+
+.bookings-container hr {
+  border: 1px solid #ddd;
+  margin: 15px 0;
+}

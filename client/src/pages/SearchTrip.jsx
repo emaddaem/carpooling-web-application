@@ -157,7 +157,7 @@ export const SearchTrip = () => {
       (trip.CityToArrive === filters.destination || !filters.destination) &&
       (trip.DepartureDateSeule === filters.date.format("DD-MM-YYYY") ||
         !filters.date) &&
-      (trip.NumberOfPlaces === Number(filters.passengers) ||
+      (trip.availableSeats >= Number(filters.passengers) ||
         !Number(filters.passengers))
     );
   });
@@ -173,7 +173,7 @@ export const SearchTrip = () => {
   return (
     <section className="search-trip-page">
       <div className="hero">
-        <h1 className="hero-title">Trouvez les trajets que vous désirez</h1>
+        <h1 className="hero-title">Recherchez les covoiturages qui vous conviennent</h1>
       </div>
 
       <div className="sections-container">

@@ -1,4 +1,5 @@
 import "../styles/createTrip.css";
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -24,15 +25,13 @@ import { Check, DownloadSimple, UploadSimple } from "phosphor-react";
 
 export const CreateTrip = () => {
   const [cookies, _] = useCookies(["access_token"]);
-  const [error, setError] = useState(null); // Add state for error message
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(true);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [DriverId, setDriverId] = useState();
-  // const [isLoading, setIsLoading] = useState(false);
   const [DriverId, setDriverId] = useState(null);
 
+  // Vérifier si l'utilisateur est un conducteur ou un simple passager
   useEffect(() => {
     const getDriverId = async () => {
       try {
@@ -40,7 +39,7 @@ export const CreateTrip = () => {
           headers: { authorization: `Bearer ${cookies.access_token}` },
         });
 
-        // setDriverId(response.data);
+        setDriverId(response.data);
 
         setTimeout(() => {
           response.data == null && navigate("/become-driver");
@@ -54,22 +53,21 @@ export const CreateTrip = () => {
     getDriverId();
   }, []);
 
+  const [vehicleName, setVehicleName] = useState("");
+
   const [DepartureDate, setDepartureDate] = useState(dayjs(new Date()));
   const [ArrivalDate, setArrivalDate] = useState(dayjs(new Date()));
-
   const [trip, setTrip] = useState({
     DepartureCity: "",
     CityToArrive: "",
     DepartureDate: DepartureDate.format("DD-MM-YYYY HH:mm"),
     ArrivalDate: ArrivalDate.format("DD-MM-YYYY HH:mm"),
-    NumberOfPlaces: 0,
+    NumberOfPlaces: 1,
     Price: 0,
     Description: "",
     Status: "En attente",
     VehicleId: 0,
   });
-
-  const [vehicleName, setVehicleName] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -91,7 +89,6 @@ export const CreateTrip = () => {
       alert("Votre trajet a bien été créé !");
       navigate("/");
     } catch (error) {
-      // console.error(error);
       setError(error.response?.data?.error || "Une erreur est survenue");
     }
   };
@@ -129,11 +126,32 @@ export const CreateTrip = () => {
   const handleStep = (step) => () => {
     setActiveStep(step);
   };
+
   const handleComplete = () => {
+    setError(null);
     const newCompleted = completed;
     newCompleted[activeStep] = true;
     setCompleted(newCompleted);
     handleNext();
+  };
+
+  const handleCompleteCheck = () => {
+    if (activeStep == 0) {
+      trip.DepartureCity == "" ||
+      trip.CityToArrive == "" ||
+      trip.DepartureDate == "" ||
+      trip.ArrivalDate == ""
+        ? setError("Veuillez remplir tous les champs ")
+        : handleComplete();
+    } else if (activeStep == 1) {
+      trip.NumberOfPlaces == 0 || trip.Price == "" || trip.VehicleId == 0
+        ? setError("Veuillez remplir tous les champs ")
+        : handleComplete();
+    } else if (activeStep == 2) {
+      trip.Description == ""
+        ? setError("Veuillez remplir tous les champs ")
+        : handleComplete();
+    }
   };
   const handleReset = () => {
     setActiveStep(0);
@@ -141,7 +159,7 @@ export const CreateTrip = () => {
   };
 
   const handleSaveTrip = () => {
-    handleComplete();
+    handleCompleteCheck();
   };
 
   const renderStepContent = () => {
@@ -165,6 +183,7 @@ export const CreateTrip = () => {
             trip={trip}
             handleChange={handleChange}
             setVehicleName={setVehicleName}
+            DriverId={DriverId}
           />
         );
 
@@ -181,11 +200,6 @@ export const CreateTrip = () => {
       {isLoading ? (
         <LoadingPage />
       ) : (
-        // <>
-        //   {DriverId == null ? (
-        //     // <BecomeDriver />
-        //     navigate("/become-driver")
-        //   ) : (
         <div className="createTrip-container">
           <h1>Créez votre trajet en quelques étapes</h1>
 
@@ -255,6 +269,10 @@ export const CreateTrip = () => {
                           <div className="preview-item">
                             <label>Description :</label>
                             <span>{trip.Description}</span>
+                          </div>
+                          <div className="preview-item">
+                            <label>Véhicule :</label>
+                            <span>{vehicleName}</span>
                           </div>
                         </div>
                       </div>
@@ -337,7 +355,7 @@ export const CreateTrip = () => {
                               </Stack>
                               {/* Cette étape a été complétée */}
                             </Typography>
-                          ) : // <Button onClick={handleComplete}>
+                          ) : // <Button onClick={handleCompleteCheck}>
                           //   {completedSteps() === totalSteps() - 1
                           //     ? "Finish"
                           //     : "Complete Step"}
@@ -362,7 +380,7 @@ export const CreateTrip = () => {
                                 backgroundColor: "#5EAB62",
                                 color: "#fff",
                               }}
-                              onClick={handleComplete}
+                              onClick={handleCompleteCheck}
                             >
                               <Check size={26} /> &nbsp;J'ai complété cette
                               étape
@@ -379,8 +397,6 @@ export const CreateTrip = () => {
             {/* <button type="submit">Create Trip</button> */}
           </div>
         </div>
-        //   )}
-        // </>
       )}
     </>
   );

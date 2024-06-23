@@ -79,7 +79,7 @@ const Passengers = ({ token }) => {
                             {age} ans
                         </Box>
                         <Box className='fl jcs aic gap_7'>
-                            {Sexe === 'Male' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/> : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>}
+                            {Sexe === 'Homme' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/> : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>}
                             {Sexe}
                         </Box>
                         <Box className='fl jcs aic gap_7'>

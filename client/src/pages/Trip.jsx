@@ -2,13 +2,23 @@ import "../styles/Trip.css";
 import React, { useEffect, useState } from "react";
 import car from "../assets/images/car.png";
 import { Star } from "phosphor-react";
-import { useParams } from "react-router-dom";
+import { Phone } from "phosphor-react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { format } from "date-fns";
 import axios from "axios";
+// import { useCookies } from "react-cookie";
+
 import default_male_avatar from "../assets/images/default-male-avatar.png";
 import default_female_avatar from "../assets/images/default-female-avatar.png";
 
 export const Trip = () => {
+  const navigate = useNavigate();
+  const [contactDriver, setContactDriver] = useState(false);
+  // const [totalReservedSeats, setTotalReservedSeats] = useState(0);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(null);
+  // const [cookies, _] = useCookies(["access_token"]);
+
   const { TripId } = useParams();
 
   const [TripData, setTripData] = useState({});
@@ -31,37 +41,61 @@ export const Trip = () => {
     fetchTripData();
   }, [TripId]);
 
-  // console.log(TripData.DepartureTimeSeule);
-  // console.log(TripData.DriverId);
+  // const journeyDuration_h = "12h12";
 
-  /*const TripData = {
-    TripId: 2,
-    DepartureCity: "New York",
-    CityToArrive: "Los Angeles",
-    DepartureDateSeule: "01-06-2024",
-    DepartureTimeSeule: "08:00",
-    ArrivalDateSeule: "01-06-2024",
-    ArrivalTimeSeule: "11:00",
-    NumberOfPlaces: 2,
-    Price: 150.0,
-    FirstName: "John",
-    Sexe: "Homme",
-    Avatar: "",
-    journeyDuration: "06:00",
-  };*/
+  const location = useLocation();
+  const { value } = location.state || {};
+
+  const journeyDuration = value;
 
   // we add "0 " to be considered as valid date
-  // const journeyDuration_h = `${format(
-  //   "0 " + TripData.journeyDuration,
-  //   "HH"
-  // ).replace(/^0+/g, "")}h${format("0 " + TripData.journeyDuration, "mm")}`;
+  let journeyDuration_h;
 
-  const journeyDuration_h = "12h12";
+  if (journeyDuration != null) {
+    journeyDuration_h = `${format("0 " + journeyDuration, "HH").replace(
+      /^0+/g,
+      ""
+    )}h${format("0 " + journeyDuration, "mm")}`;
+  }
+
+  // useEffect(() => {
+  //   const fetchTotalReservedSeats = async () => {
+  //     try {
+  //       const response = await axios.get(
+  //         `http://localhost:5001/booking/total-reserved-seats/${TripId}`,
+  //         {
+  //           headers: { authorization: `Bearer ${cookies.access_token}` },
+  //         }
+  //       );
+
+  //       // const { totalReservedSeats_data } = response.data.totalSeats;
+  //       setTotalReservedSeats(response.data.totalSeats);
+  //     } catch (error) {
+  //       setError(error.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchTotalReservedSeats();
+  // }, [TripId]);
+
+  const requestBooking = () => {
+    // navigate(`/booking-checkout`, { state: { value: TripId } });
+    TripData["TripId"] = TripId;
+    navigate(`/booking-checkout`, { state: TripData });
+  };
 
   return (
     <div className="trip-container">
+      {/* {totalReservedSeats == TripData.NumberOfPlaces && ( */}
+      {TripData.availableSeats === 0 && (
+        <div className="trip-all-seats-reserved">
+          <p>Toutes les places ont été réservées</p>
+        </div>
+      )}
       <section className="trip-header">
-        <h1>Mer. 15 mai</h1>
+        <h1>Le {TripData.DepartureDateSeule}</h1>
       </section>
 
       <section className="trip-main">
@@ -72,8 +106,11 @@ export const Trip = () => {
             <li className="trip-arrive-date">
               {TripData.ArrivalDateSeule === TripData.DepartureDateSeule
                 ? TripData.ArrivalTimeSeule
-                // : TripData.ArrivalDateSeule + " " + TripData.ArrivalTimeSeule}
-                : TripData.ArrivalTimeSeule+ " (" + TripData.ArrivalDateSeule + ")" }
+                : // : TripData.ArrivalDateSeule + " " + TripData.ArrivalTimeSeule}
+                  TripData.ArrivalTimeSeule +
+                  " (" +
+                  TripData.ArrivalDateSeule +
+                  ")"}
             </li>
           </ul>
 
@@ -93,6 +130,8 @@ export const Trip = () => {
           <p className="trip-price-amount">{TripData.Price} DH</p>
         </div>
 
+        <hr />
+
         <div className="trip-driver-info">
           <img
             src={
@@ -108,10 +147,13 @@ export const Trip = () => {
 
           <div className="trip-details">
             <h2>{TripData.FirstName}</h2>
-            <p className="trip-driver-rate">
-              <Star size={18} color="gold" />
-              &nbsp;5,0
-            </p>
+            {TripData.DriverRating !== 0 && (
+              <p className="trip-driver-rate">
+                <Star size={18} color="gold" />
+                &nbsp; {TripData.DriverRating}
+              </p>
+            )}
+
             {/* <ul>
               <li>Profil Vérifié</li>
               <li>N'annule jamais ses trajets</li>
@@ -122,7 +164,22 @@ export const Trip = () => {
             </p>
             <p>Max. 2 à l'arrière</p>
 
-            <button className="trip-contact-driver">Contacter Samir</button>
+            {!contactDriver ? (
+              <button
+                style={{ display: "flex" }}
+                className="trip-contact-driver"
+                onClick={() => {
+                  setContactDriver(true);
+                }}
+              >
+                <Phone size={24} />
+                Contacter {TripData.FirstName}
+              </button>
+            ) : (
+              <h3 style={{ display: "flex" }}>
+                <Phone size={28} /> {TripData.PhoneNumber}
+              </h3>
+            )}
           </div>
         </div>
 
@@ -148,20 +205,43 @@ export const Trip = () => {
           </div>
         </div>
 
+        <hr />
+
         <div className="trip-description">
           <h3>A propos :</h3>
           <p>
             {TripData.Description}
+            {/* Bonjour à tous !
             <br />
-            Votre réservation sera confirmée lorsque le conducteur acceptera
-            votre demande Max. 2 à l'arrièreVotre réservation sera confirmée
-            lorsque le conducteur acceptera votre demande Max. 2 à
+            Je propose un trajet en covoiturage de Rabat à Tanger ce samedi 26
+            mai. Le départ est prévu à 18h00 depuis le centre-ville de Rabat,
+            avec un point de rendez-vous flexible selon votre convenance. Nous
+            prendrons l'autoroute pour un voyage rapide et confortable, avec une
+            arrivée estimée à Tanger vers 21h46.
+            <br />
+            Je conduis une berline spacieuse et bien entretenue, offrant quatre
+            places disponibles pour les passagers. Je suis un conducteur
+            expérimenté et respectueux des règles de la route, et je m'efforce
+            de créer une ambiance conviviale et détendue pendant le trajet. Des
+            pauses sont prévues en route pour se dégourdir les jambes et prendre
+            un café.
+            <br />
+            Les frais de participation sont de 150 MAD par personne, couvrant
+            une partie des frais de carburant et de péage. Chaque passager
+            pourra apporter un petit bagage. Pour toute question ou pour
+            réserver votre place, n'hésitez pas à me contacter via téléphone au
+            numéro 0625366958.
+            <br />
+            Au plaisir de faire route ensemble ! */}
           </p>
         </div>
 
-        <button className="trip-reservation-button">
-          Demande de réservation
-        </button>
+        {/* {totalReservedSeats < TripData.NumberOfPlaces && ( */}
+        {TripData.availableSeats > 0 && (
+          <button className="trip-reservation-button" onClick={requestBooking}>
+            Demande de réservation
+          </button>
+        )}
       </section>
 
       <section className="trip-footer">

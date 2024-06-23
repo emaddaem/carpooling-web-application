@@ -131,7 +131,7 @@ const Bookings = ({token}) => {
                                 {PNationality}
                             </Box>
                             <Box className='fl aic gap_7'>
-                                {PSexe.toLowerCase() === 'male' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
+                                {PSexe.toLowerCase() === 'Homme' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
                                 : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>}
                                 {PSexe}
                             </Box>
@@ -149,7 +149,7 @@ const Bookings = ({token}) => {
                                     <Box>{DriverAge} ans</Box>
                                 </Box>
                                 <Box className='fl jcc aic'>
-                                    {DSexe.toLowerCase() === 'male' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
+                                    {DSexe.toLowerCase() === 'Homme' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
                                     : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>}
                                     {DSexe}
                                 </Box>

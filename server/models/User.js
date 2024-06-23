@@ -49,7 +49,7 @@ const User = {
                 const {ID, Password} = user[0]
                 const match = await bcrypt.compare(loginPassword, Password)
                 if (match) resolve(ID)
-                else reject('Password not matching !!')
+                else reject('Mot de passe incorrecte')
             } else reject('User not found !!')
         })
     },

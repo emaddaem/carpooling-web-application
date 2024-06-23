@@ -8,9 +8,16 @@ import { Signup } from "./pages/auth/Signup";
 import { SearchTrip } from "./pages/SearchTrip";
 import { SearchFilterContextProvider } from "./context/SearchFilterContext";
 import { CreateTrip } from "./pages/CreateTrip";
+import { UpdateTrip } from "./pages/UpdateTrip";
 import { BecomeDriver } from "./pages/BecomeDriver";
 import { Test } from "./pages/test";
 import { Trip } from "./pages/Trip";
+import { AddVehicle } from "./pages/AddVehicle";
+import { UpdateVehicle } from "./pages/UpdateVehicle";
+import { BookingCheckout } from "./pages/BookingCheckout";
+import { MyBookings } from "./pages/MyBookings";
+import { MyTrips } from "./pages/MyTrips";
+import { Profile } from "./pages/Profile";
 
 function App() {
   return (
@@ -29,11 +36,23 @@ function App() {
 
             <Route path="/create-trip" element={<CreateTrip />} />
 
+            <Route path="/update-trip" element={<UpdateTrip />} />
+
             <Route path="/become-driver" element={<BecomeDriver />} />
+
+            <Route path="/add-vehicle" element={<AddVehicle />} />
+
+            <Route path="/update-vehicle" element={<UpdateVehicle />} />
 
             <Route path="/trip/:TripId" element={<Trip />} />
 
-            <Route path="/test" element={<Test />} />
+            <Route path="/booking-checkout" element={<BookingCheckout />} />
+
+            <Route path="/my-bookings" element={<MyBookings />} />
+
+            <Route path="/my-trips" element={<MyTrips />} />
+
+            <Route path="/mon-compte" element={<Profile />} />
           </Routes>
 
           <Footer />

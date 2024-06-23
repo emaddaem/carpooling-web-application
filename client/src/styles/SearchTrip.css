@@ -79,7 +79,7 @@
 
 .search-trip-page .trips .trips-container {
   grid-column: 2;
-  padding: 20px;
+  padding: 20px 30px;
   border-radius: 10px;
   background-color: #edf5ff; /* Light gray background */
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */

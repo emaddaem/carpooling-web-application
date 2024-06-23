@@ -26,8 +26,8 @@ export const AddVehicle = async (req, res) => {
         const pid = req.passenger
         const did = await General.getDriverIDfromPassengerID(pid)
         vehicle.DriverId = did
-        if (!vehicle.Marque || !vehicle.Modele || !vehicle.Type || !vehicle.Color || !vehicle.PlaqueImmatriculation || !vehicle.YearImmatriculation || !vehicle.Capacity) {
-            throw "Missing all fields!";
+        if (!vehicle.brand || !vehicle.model || !vehicle.type || !vehicle.color || !vehicle.numberPlate || !vehicle.YearOfRegistration || !vehicle.capacity) {
+            throw "Veuillez remplir tous les champs obligatoires.";
         }
         const results = await Vehicle.add(vehicle);
         res.status(200).json({ results })

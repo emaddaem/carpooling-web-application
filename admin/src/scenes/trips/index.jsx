@@ -128,7 +128,7 @@ const Trips = ({token}) => {
                                     {DNationality}
                                 </Box>
                                 <Box className='fl aic gap_7'>
-                                    {DSexe.toLowerCase() === 'male' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
+                                    {DSexe.toLowerCase() === 'Homme' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>
                                     : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}}/>}
                                     {DSexe}
                                 </Box>

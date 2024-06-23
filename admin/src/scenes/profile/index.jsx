@@ -172,7 +172,7 @@ const Profile = ({token}) => {
                                     {my?.BirthOfDate && format(new Date(my?.BirthOfDate), 'dd MMMM yyyy')}
                                 </Box>
                                 <Box display='flex' gap='10px'>
-                                    {my?.Sexe === 'Male' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}} /> : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}} />}
+                                    {my?.Sexe === 'Homme' ? <MaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}} /> : <FemaleOutlined className='stk_w' sx={{stroke: bgColor('dark')}} />}
                                     {my?.Sexe}
                                 </Box>
                                 <Box display='flex' gap='10px'>
@@ -246,8 +246,8 @@ const Profile = ({token}) => {
                                     }
                                 }}
                             >
-                                <MenuItem value='Male' >Male</MenuItem>
-                                <MenuItem value='Female' >Female</MenuItem>
+                                <MenuItem value='Homme' >Male</MenuItem>
+                                <MenuItem value='Femme' >Female</MenuItem>
                             </Select>
                         </Box>
                     </Box>

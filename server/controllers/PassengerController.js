@@ -27,3 +27,14 @@ export const DeletePassenger = async (req, res) => {
         res.status(401).json({ error: error.message })
     }
 }
+
+export const getAllPassengerInfo = async (req, res) => {
+    const pid = req.passenger
+    try {
+        const results = await Passenger.getPassengerInfo(pid)
+        
+        res.status(200).json({ results })
+    } catch (error) {
+        res.status(404).json({ error })
+    }
+}
