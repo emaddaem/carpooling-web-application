@@ -186,6 +186,8 @@ export const MyTrips = () => {
     }
   };
 
+  console.log(completedTrips)
+
   return (
     <>
       {isLoading ? (
@@ -325,12 +327,12 @@ export const MyTrips = () => {
                     <h3>Le {trip.DepartureDateSeule}</h3>
                     <TripCard data={trip} />
                     <div className="trip-actions">
-                      <button
+                      {/* <button
                         onClick={() => console.log("Voir les réservations")}
                         className="action-button"
                       >
                         Voir les réservations
-                      </button>
+                      </button> */}
                     </div>
                   </li>
                 ))}

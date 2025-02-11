@@ -30,8 +30,8 @@ export const MyBookings = () => {
         // const bookings = await response.json();
         const bookings = await response.data.results;
         // const waitingConfirmation = bookings.filter((booking) => booking.Status === 0);
-        const pending = bookings.filter((booking) => booking.Status === 0);
-        const confirmed = bookings.filter((booking) => booking.Status === 1);
+        const pending = bookings.filter((booking) => booking.Status === 0 && booking.trip[0].Status ===0);
+        const confirmed = bookings.filter((booking) => booking.Status === 1 || booking.trip[0].Status ===1);
         setPendingBookings(pending);
         setConfirmedBookings(confirmed);
       } catch (error) {

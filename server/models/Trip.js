@@ -234,6 +234,7 @@ const Trip = {
             });
         });
     },
+    // LEFT JOIN Reviews r ON t.ID = r.TripId
     getDriverTrips: async (DriverId) => {
         return new Promise(async (resolve, reject) => {
             const query = `SELECT 
@@ -266,7 +267,7 @@ const Trip = {
                               v.Model, 
                               v.Color,
                               IFNULL(AVG(r.Note), 0) AS DriverRating
-                           FROM 
+                           FROM
                               Trips t 
                               JOIN Drivers d ON t.DriverId = d.ID 
                               JOIN Vehicles v ON v.ID = t.VehicleId 
@@ -274,7 +275,7 @@ const Trip = {
                               JOIN Users u ON p.UserId = u.ID
                               LEFT JOIN Reviews r ON t.ID = r.TripId
                            WHERE 
-                              d.ID = ?
+                              d.ID = ? 
                            GROUP BY 
                               t.ID, 
                               t.DriverId, 
